@@ -1,0 +1,1313 @@
+<!DOCTYPE html>
+<html lang="vi">
+
+<head>
+
+    <!-- =====================================================
+         THÔNG TIN CƠ BẢN CỦA TRANG
+    ====================================================== -->
+
+    <meta charset="UTF-8">
+
+    <meta
+        name="viewport"
+        content="width=device-width, initial-scale=1.0">
+
+    <title>Cài đặt - Trọ Đê</title>
+
+
+    <!-- =====================================================
+         THƯ VIỆN CSS
+    ====================================================== -->
+
+    <link
+        href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css"
+        rel="stylesheet">
+
+    <link
+        href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css"
+        rel="stylesheet">
+
+    <link
+        href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700;800&display=swap"
+        rel="stylesheet">
+    <style>
+        :root {
+            --main-color: #14566d;
+            --main-dark-color: #0c3b4d;
+            --accent-color: #ff7849;
+            --accent-dark-color: #eb6638;
+            --background-color: #f5f7f8;
+            --white-color: #ffffff;
+            --text-color: #20262d;
+            --gray-color: #6b7280;
+            --border-color: #e3e8eb;
+        }
+
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            margin: 0;
+
+            font-family:
+                "Be Vietnam Pro",
+                sans-serif;
+
+            background-color:
+                var(--background-color);
+
+            color:
+                var(--text-color);
+        }
+
+        a {
+            text-decoration: none;
+        }
+
+        .main-navbar {
+            padding: 13px 0;
+
+            background-color:
+                rgba(255, 255, 255, 0.97);
+
+            border-bottom:
+                1px solid var(--border-color);
+        }
+
+        .navbar-brand {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+
+            color:
+                var(--main-color);
+
+            font-size: 22px;
+            font-weight: 800;
+        }
+
+        .navbar-brand:hover {
+            color:
+                var(--main-color);
+        }
+
+        .brand-icon {
+            width: 42px;
+            height: 42px;
+
+            display: flex;
+            align-items: center;
+            justify-content: center;
+
+            border-radius: 11px;
+
+            background-color:
+                var(--main-color);
+
+            color: white;
+            font-size: 20px;
+
+            transform:
+                rotate(-3deg);
+        }
+
+        .navbar-nav {
+            gap: 5px;
+        }
+
+        .navbar-nav .nav-link {
+            padding:
+                9px 13px !important;
+
+            border-radius: 8px;
+
+            color: #4b5563;
+
+            font-size: 13px;
+            font-weight: 600;
+        }
+
+        .navbar-nav .nav-link:hover {
+            background-color:
+                rgba(20, 86, 109, 0.08);
+
+            color:
+                var(--main-color);
+        }
+
+        .btn-post-room {
+            display: flex;
+            align-items: center;
+            gap: 7px;
+
+            padding:
+                10px 15px;
+
+            border-radius: 8px;
+
+            background-color:
+                var(--accent-color);
+
+            color: white;
+
+            font-size: 12px;
+            font-weight: 700;
+        }
+
+        .btn-post-room:hover {
+            background-color:
+                var(--accent-dark-color);
+
+            color: white;
+        }
+
+        .user-button {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+
+            padding:
+                5px 9px 5px 5px;
+
+            border:
+                1px solid var(--border-color);
+
+            border-radius: 999px;
+
+            background-color:
+                white;
+
+            color:
+                var(--text-color);
+        }
+
+        .user-avatar {
+            width: 35px;
+            height: 35px;
+
+            border-radius: 50%;
+
+            object-fit: cover;
+
+            background-color:
+                #d7dbe0;
+        }
+
+        .user-name {
+            max-width: 105px;
+
+            overflow: hidden;
+
+            font-size: 12px;
+            font-weight: 700;
+
+            text-overflow: ellipsis;
+            white-space: nowrap;
+        }
+
+        .dropdown-menu {
+            min-width: 205px;
+
+            margin-top:
+                10px !important;
+
+            padding: 8px;
+
+            border:
+                1px solid var(--border-color);
+
+            border-radius: 11px;
+        }
+
+        .dropdown-item {
+            display: flex;
+            align-items: center;
+            gap: 9px;
+
+            padding: 10px;
+
+            border-radius: 7px;
+
+            color:
+                #4b5563;
+
+            font-size: 12px;
+        }
+
+        .dropdown-item:hover {
+            background-color:
+                rgba(20, 86, 109, 0.08);
+
+            color:
+                var(--main-color);
+        }
+
+        .dropdown-item.logout {
+            color:
+                #dc3545;
+        }
+
+
+        /* ==================== TIÊU ĐỀ TRANG ==================== */
+
+        .settings-header {
+            padding:
+                50px 0 100px;
+
+            background:
+                linear-gradient(
+                    115deg,
+                    var(--main-dark-color),
+                    var(--main-color)
+                );
+
+            color: white;
+        }
+
+        .header-label {
+            display: inline-flex;
+            align-items: center;
+            gap: 7px;
+
+            margin-bottom: 12px;
+
+            padding:
+                7px 12px;
+
+            border:
+                1px solid rgba(255, 255, 255, 0.2);
+
+            border-radius: 999px;
+
+            background-color:
+                rgba(255, 255, 255, 0.09);
+
+            font-size: 11px;
+            font-weight: 600;
+        }
+
+        .settings-header h1 {
+            margin-bottom: 8px;
+
+            font-size:
+                clamp(31px, 5vw, 46px);
+
+            font-weight: 800;
+        }
+
+        .settings-header p {
+            margin: 0;
+
+            color:
+                rgba(255, 255, 255, 0.74);
+
+            font-size: 13px;
+        }
+
+
+        /* ==================== NỘI DUNG CÀI ĐẶT ==================== */
+
+        .settings-main {
+            padding-bottom: 75px;
+        }
+
+        .settings-layout {
+            margin-top: -58px;
+        }
+
+        .settings-card {
+            padding: 27px;
+
+            border:
+                1px solid var(--border-color);
+
+            border-radius: 16px;
+
+            background-color:
+                white;
+
+            box-shadow:
+                0 12px 34px
+                rgba(12, 59, 77, 0.08);
+        }
+
+        .account-box {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+
+            margin-bottom: 25px;
+
+            padding-bottom: 22px;
+
+            border-bottom:
+                1px solid var(--border-color);
+        }
+
+        .account-avatar {
+            width: 64px;
+            height: 64px;
+
+            flex-shrink: 0;
+
+            border-radius: 50%;
+
+            object-fit: cover;
+
+            background-color:
+                #d7dbe0;
+        }
+
+        .account-name {
+            margin-bottom: 5px;
+
+            font-size: 17px;
+            font-weight: 800;
+        }
+
+        .account-email {
+            margin: 0;
+
+            color:
+                var(--gray-color);
+
+            font-size: 11px;
+
+            word-break:
+                break-word;
+        }
+
+        .section-title {
+            margin-bottom: 6px;
+
+            font-size: 20px;
+            font-weight: 800;
+        }
+
+        .section-description {
+            margin-bottom: 22px;
+
+            color:
+                var(--gray-color);
+
+            font-size: 11px;
+            line-height: 1.7;
+        }
+
+        .password-setting-box {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 20px;
+
+            padding: 20px;
+
+            border:
+                1px solid var(--border-color);
+
+            border-radius: 12px;
+
+            background-color:
+                #fbfcfc;
+        }
+
+        .password-setting-info {
+            display: flex;
+            align-items: flex-start;
+            gap: 13px;
+        }
+
+        .password-icon {
+            width: 44px;
+            height: 44px;
+
+            display: flex;
+            flex-shrink: 0;
+            align-items: center;
+            justify-content: center;
+
+            border-radius: 11px;
+
+            background-color:
+                rgba(20, 86, 109, 0.09);
+
+            color:
+                var(--main-color);
+
+            font-size: 19px;
+        }
+
+        .password-setting-info strong {
+            display: block;
+
+            margin-bottom: 6px;
+
+            font-size: 13px;
+        }
+
+        .password-setting-info span {
+            display: block;
+
+            color:
+                var(--gray-color);
+
+            font-size: 10px;
+            line-height: 1.6;
+        }
+
+        .btn-change-password {
+            min-width: 145px;
+
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 7px;
+
+            padding:
+                11px 16px;
+
+            border-radius: 9px;
+
+            background-color:
+                var(--main-color);
+
+            color: white;
+
+            font-size: 11px;
+            font-weight: 700;
+        }
+
+        .btn-change-password:hover {
+            background-color:
+                var(--main-dark-color);
+
+            color: white;
+        }
+
+        .back-profile {
+            display: inline-flex;
+            align-items: center;
+            gap: 7px;
+
+            margin-top: 18px;
+
+            color:
+                var(--main-color);
+
+            font-size: 11px;
+            font-weight: 700;
+        }
+
+
+        /* ==================== CHÂN TRANG ==================== */
+
+        .footer {
+            padding: 28px 0;
+
+            background-color:
+                var(--main-dark-color);
+
+            color:
+                rgba(255, 255, 255, 0.58);
+
+            font-size: 10px;
+            text-align: center;
+        }
+
+
+
+
+        /* ==================== ĐĂNG XUẤT VÀ XÓA TÀI KHOẢN ==================== */
+
+        .account-action-box {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 20px;
+            margin-top: 15px;
+            padding: 20px;
+            border: 1px solid var(--border-color);
+            border-radius: 12px;
+            background-color: #fbfcfc;
+        }
+
+        .account-action-box.danger {
+            border-color: rgba(220, 53, 69, 0.25);
+            background-color: rgba(220, 53, 69, 0.04);
+        }
+
+        .account-action-info {
+            display: flex;
+            align-items: flex-start;
+            gap: 13px;
+        }
+
+        .action-icon {
+            width: 44px;
+            height: 44px;
+            display: flex;
+            flex-shrink: 0;
+            align-items: center;
+            justify-content: center;
+            border-radius: 11px;
+            background-color: rgba(20, 86, 109, 0.09);
+            color: var(--main-color);
+            font-size: 19px;
+        }
+
+        .account-action-box.danger .action-icon {
+            background-color: rgba(220, 53, 69, 0.09);
+            color: #dc3545;
+        }
+
+        .account-action-info strong {
+            display: block;
+            margin-bottom: 6px;
+            font-size: 13px;
+        }
+
+        .account-action-info span {
+            display: block;
+            color: var(--gray-color);
+            font-size: 10px;
+            line-height: 1.6;
+        }
+
+        .btn-account-action {
+            min-width: 145px;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 7px;
+            padding: 11px 16px;
+            border: none;
+            border-radius: 9px;
+            font-size: 11px;
+            font-weight: 700;
+        }
+
+        .btn-logout-setting {
+            background-color: #eef3f5;
+            color: var(--main-color);
+        }
+
+        .btn-delete-account {
+            background-color: #dc3545;
+            color: white;
+        }
+
+        /* ==================== RESPONSIVE ==================== */
+
+        @media (max-width: 576px) {
+
+            .settings-layout {
+                margin-top: -42px;
+            }
+
+            .settings-card {
+                padding: 21px;
+            }
+
+            .password-setting-box {
+                align-items: stretch;
+                flex-direction: column;
+            }
+
+            .btn-change-password,
+            .btn-account-action {
+                width: 100%;
+            }
+
+            .account-action-box {
+                align-items: stretch;
+                flex-direction: column;
+            }
+
+            .user-name {
+                display: none;
+            }
+
+        }
+
+    </style>
+
+</head>
+
+
+<body>
+
+
+    <!-- =====================================================
+         THANH ĐIỀU HƯỚNG
+    ====================================================== -->
+
+    <nav class="navbar navbar-expand-lg main-navbar sticky-top">
+
+        <div class="container">
+
+            <a
+                class="navbar-brand"
+                href="homeMain.html">
+
+                <span class="brand-icon">
+                    <i class="bi bi-house-heart-fill"></i>
+                </span>
+
+                Trọ Đê
+
+            </a>
+
+
+            <button
+                class="navbar-toggler"
+                type="button"
+                data-bs-toggle="collapse"
+                data-bs-target="#main-menu">
+
+                <span class="navbar-toggler-icon"></span>
+
+            </button>
+
+
+            <div
+                class="collapse navbar-collapse"
+                id="main-menu">
+
+
+                <ul class="navbar-nav mx-auto">
+
+                    <li class="nav-item">
+
+                        <a
+                            class="nav-link"
+                            href="homeMain.html">
+
+                            Trang chủ
+
+                        </a>
+
+                    </li>
+
+
+                    <li class="nav-item">
+
+                        <a
+                            class="nav-link"
+                            href="findRoom.html">
+
+                            Tìm trọ
+
+                        </a>
+
+                    </li>
+
+
+                    <li class="nav-item">
+
+                        <a
+                            class="nav-link"
+                            href="areas.html">
+
+                            Khu vực
+
+                        </a>
+
+                    </li>
+
+
+                    <li class="nav-item">
+
+                        <a
+                            class="nav-link"
+                            href="guide.html">
+
+                            Cách sử dụng
+
+                        </a>
+
+                    </li>
+
+                </ul>
+
+
+                <div class="d-flex align-items-center gap-2">
+
+                    <a
+                        href="post-room.html"
+                        class="btn-post-room">
+
+                        <i class="bi bi-plus-circle"></i>
+
+                        Đăng tin
+
+                    </a>
+
+
+                    <div class="dropdown">
+
+                        <button
+                            class="user-button dropdown-toggle"
+                            type="button"
+                            data-bs-toggle="dropdown">
+
+                            <img
+                                id="user-avatar"
+                                class="user-avatar"
+                                src="https://cdn.jsdelivr.net/gh/alohe/avatars/png/vibrent_1.png"
+                                alt="Ảnh người dùng">
+
+                            <span
+                                class="user-name"
+                                id="user-name">
+
+                                Người dùng
+
+                            </span>
+
+                        </button>
+
+
+                        <ul class="dropdown-menu dropdown-menu-end">
+
+                            <li>
+                                <a class="dropdown-item" href="profile.html">
+                                    <i class="bi bi-person"></i>
+                                    Trang cá nhân
+                                </a>
+                            </li>
+
+                            <li>
+                                <a class="dropdown-item" href="favorite.html">
+                                    <i class="bi bi-heart"></i>
+                                    Phòng đã lưu
+                                </a>
+                            </li>
+
+                            <li>
+                                <a class="dropdown-item" href="my-posts.html">
+                                    <i class="bi bi-card-list"></i>
+                                    Tin đã đăng
+                                </a>
+                            </li>
+
+                            <li>
+                                <a class="dropdown-item" href="settings.html">
+                                    <i class="bi bi-gear"></i>
+                                    Cài đặt
+                                </a>
+                            </li>
+
+                            <li>
+                                <hr class="dropdown-divider">
+                            </li>
+
+                            <li>
+                                <a class="dropdown-item logout" id="btn-logout" href="../../login.html">
+                                    <i class="bi bi-box-arrow-right"></i>
+                                    Đăng xuất
+                                </a>
+                            </li>
+
+                        </ul>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </nav>
+
+
+    <!-- =====================================================
+         TIÊU ĐỀ TRANG
+    ====================================================== -->
+
+    <header class="settings-header">
+
+        <div class="container">
+
+            <span class="header-label">
+
+                <i class="bi bi-gear"></i>
+
+                Cài đặt tài khoản
+
+            </span>
+
+
+            <h1>Cài đặt</h1>
+
+
+            <p>
+                Quản lý mật khẩu và bảo mật tài khoản Trọ Đê.
+            </p>
+
+        </div>
+
+    </header>
+
+
+    <!-- =====================================================
+         NỘI DUNG CÀI ĐẶT
+    ====================================================== -->
+
+    <main class="settings-main">
+
+        <div class="container settings-layout">
+
+            <div class="row justify-content-center">
+
+                <div class="col-lg-8">
+
+                    <section class="settings-card">
+
+
+                        <!-- ==================== THÔNG TIN TÀI KHOẢN ==================== -->
+
+                        <div class="account-box">
+
+                            <img
+                                id="account-avatar"
+                                class="account-avatar"
+                                src="https://cdn.jsdelivr.net/gh/alohe/avatars/png/vibrent_1.png"
+                                alt="Ảnh đại diện">
+
+
+                            <div>
+
+                                <h2
+                                    class="account-name"
+                                    id="account-name">
+
+                                    Người dùng
+
+                                </h2>
+
+
+                                <p
+                                    class="account-email"
+                                    id="account-email">
+
+                                    Đang tải email...
+
+                                </p>
+
+                            </div>
+
+                        </div>
+
+
+                        <!-- ==================== ĐỔI MẬT KHẨU ==================== -->
+
+                        <h2 class="section-title">
+                            Bảo mật tài khoản
+                        </h2>
+
+
+                        <p class="section-description">
+                            Bạn nên sử dụng mật khẩu mạnh và không chia sẻ
+                            mật khẩu cho người khác.
+                        </p>
+
+
+                        <div class="password-setting-box">
+
+                            <div class="password-setting-info">
+
+                                <div class="password-icon">
+
+                                    <i class="bi bi-shield-lock"></i>
+
+                                </div>
+
+
+                                <div>
+
+                                    <strong>
+                                        Đổi mật khẩu
+                                    </strong>
+
+
+                                    <span>
+                                        Nhập mật khẩu hiện tại rồi tạo
+                                        mật khẩu mới cho tài khoản.
+                                    </span>
+
+                                </div>
+
+                            </div>
+
+
+                            <a
+                                class="btn-change-password"
+                                href="changePass.html">
+
+                                <i class="bi bi-key"></i>
+
+                                Đổi mật khẩu
+
+                            </a>
+
+                        </div>
+
+
+                        <!-- ==================== ĐĂNG XUẤT ==================== -->
+
+                        <div class="account-action-box">
+
+                            <div class="account-action-info">
+
+                                <div class="action-icon">
+                                    <i class="bi bi-box-arrow-right"></i>
+                                </div>
+
+                                <div>
+                                    <strong>Đăng xuất</strong>
+                                    <span>Kết thúc phiên đăng nhập trên trình duyệt hiện tại.</span>
+                                </div>
+
+                            </div>
+
+                            <button
+                                class="btn-account-action btn-logout-setting"
+                                id="btn-logout-setting"
+                                type="button">
+
+                                <i class="bi bi-box-arrow-right"></i>
+                                Đăng xuất
+
+                            </button>
+
+                        </div>
+
+
+                        <!-- ==================== XÓA TÀI KHOẢN ==================== -->
+
+                        <div class="account-action-box danger">
+
+                            <div class="account-action-info">
+
+                                <div class="action-icon">
+                                    <i class="bi bi-trash3"></i>
+                                </div>
+
+                                <div>
+                                    <strong>Xóa tài khoản</strong>
+                                    <span>Xóa vĩnh viễn tài khoản. Hành động này không thể hoàn tác.</span>
+                                </div>
+
+                            </div>
+
+                            <a
+                                class="btn-account-action btn-delete-account"
+                                href="deleteAccount.html">
+
+                                <i class="bi bi-trash3"></i>
+                                Xóa tài khoản
+
+                            </a>
+
+                        </div>
+
+
+                        <a
+                            class="back-profile"
+                            href="profile.html">
+
+                            <i class="bi bi-arrow-left"></i>
+
+                            Quay lại trang cá nhân
+
+                        </a>
+
+                    </section>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </main>
+
+
+    <!-- =====================================================
+         CHÂN TRANG
+    ====================================================== -->
+
+    <footer class="footer">
+
+        © 2026 Trọ Đê. Tìm trọ dễ hơn, ở vui hơn.
+
+    </footer>
+
+
+    <!-- =====================================================
+         THƯ VIỆN BOOTSTRAP
+    ====================================================== -->
+
+    
+<script src="../../app-ui.js"></script>
+<script type="module" src="../userJS/auth-guard.js"></script>
+<script
+        src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js">
+    </script>
+
+
+    <!-- =====================================================
+         FIREBASE VÀ THÔNG TIN NGƯỜI DÙNG
+    ====================================================== -->
+
+    <script type="module">
+
+        // ==================== IMPORT FIREBASE ====================
+
+        import {
+            auth,
+            db
+        } from "../../firebase-config.js";
+
+
+        import {
+            onAuthStateChanged,
+            signOut
+        } from "https://www.gstatic.com/firebasejs/12.15.0/firebase-auth.js";
+
+
+        import {
+            doc,
+            getDoc
+        } from "https://www.gstatic.com/firebasejs/12.15.0/firebase-firestore.js";
+
+
+        // ==================== GIÁ TRỊ MẶC ĐỊNH ====================
+
+        const DEFAULT_AVATAR =
+            "https://cdn.jsdelivr.net/gh/alohe/avatars/png/vibrent_1.png";
+
+
+        // ==================== LẤY PHẦN TỬ HTML ====================
+
+        const userAvatar =
+            document.getElementById("user-avatar");
+
+        const userName =
+            document.getElementById("user-name");
+
+        const accountAvatar =
+            document.getElementById("account-avatar");
+
+        const accountName =
+            document.getElementById("account-name");
+
+        const accountEmail =
+            document.getElementById("account-email");
+
+        const btnLogout =
+            document.getElementById("btn-logout");
+
+        const btnLogoutSetting =
+            document.getElementById("btn-logout-setting");
+
+
+        // ==================== HIỂN THỊ THÔNG TIN ====================
+
+        function showUserInformation(
+            user,
+            profileData
+        ) {
+
+            const displayName =
+                profileData.displayName ||
+                user.displayName ||
+                user.email.split("@")[0];
+
+            const avatarUrl =
+                profileData.avatarUrl ||
+                user.photoURL ||
+                DEFAULT_AVATAR;
+
+
+            userName.innerText =
+                displayName;
+
+            accountName.innerText =
+                displayName;
+
+            accountEmail.innerText =
+                user.email;
+
+            userAvatar.src =
+                avatarUrl;
+
+            accountAvatar.src =
+                avatarUrl;
+
+        }
+
+
+        // ==================== TẢI DỮ LIỆU TỪ FIRESTORE ====================
+
+        async function loadUserInformation(user) {
+
+            const userReference =
+                doc(
+                    db,
+                    "users",
+                    user.uid
+                );
+
+            const userSnapshot =
+                await getDoc(
+                    userReference
+                );
+
+            let profileData = {};
+
+
+            if (userSnapshot.exists()) {
+
+                profileData =
+                    userSnapshot.data();
+
+            }
+
+
+            showUserInformation(
+                user,
+                profileData
+            );
+
+        }
+
+
+        // ==================== XỬ LÝ ẢNH LỖI ====================
+
+        userAvatar.addEventListener(
+            "error",
+            function () {
+
+                userAvatar.src =
+                    DEFAULT_AVATAR;
+
+            }
+        );
+
+
+        accountAvatar.addEventListener(
+            "error",
+            function () {
+
+                accountAvatar.src =
+                    DEFAULT_AVATAR;
+
+            }
+        );
+
+
+        // ==================== ĐĂNG XUẤT ====================
+
+        async function logoutAccount() {
+
+            try {
+
+                await signOut(auth);
+
+                if (window.AppUI) {
+                    window.AppUI.setFlash(
+                        "Đăng xuất thành công.",
+                        "success"
+                    );
+                }
+
+                window.location.replace(
+                    window.AppUI
+                        ? window.AppUI.loginPageUrl
+                        : "../../login.html"
+                );
+
+            } catch (error) {
+
+                console.log(error);
+
+                if (window.AppUI) {
+                    window.AppUI.toast(
+                        "Không thể đăng xuất.",
+                        "error"
+                    );
+                }
+
+            }
+
+        }
+
+
+        btnLogout.addEventListener(
+            "click",
+            function (event) {
+
+                event.preventDefault();
+
+                logoutAccount();
+
+            }
+        );
+
+
+        btnLogoutSetting.addEventListener(
+            "click",
+            logoutAccount
+        );
+
+
+        // ==================== KIỂM TRA ĐĂNG NHẬP ====================
+
+        onAuthStateChanged(
+            auth,
+            async function (user) {
+
+                if (!user) {
+
+                    if (window.AppUI) {
+                        window.AppUI.redirectToLogin(
+                            "Bạn cần đăng nhập để mở trang Cài đặt."
+                        );
+                    } else {
+                        window.location.replace("../../login.html");
+                    }
+
+                    return;
+
+                }
+
+
+                try {
+
+                    await loadUserInformation(
+                        user
+                    );
+
+                } catch (error) {
+
+                    console.log(error);
+
+                    showUserInformation(
+                        user,
+                        {}
+                    );
+
+                }
+
+            }
+        );
+
+    </script>
+
+</body>
+
+</html>

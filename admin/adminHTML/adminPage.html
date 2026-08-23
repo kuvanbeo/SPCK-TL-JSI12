@@ -1,0 +1,43 @@
+<!doctype html>
+<html lang="vi">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Trang quản trị | Trọ Đê Admin</title>
+  <link rel="stylesheet" href="../admin.css">
+</head>
+<body>
+<div class="admin-shell">
+  <aside class="sidebar">
+    <div class="brand"><div class="brand-logo">T</div><div><h2>Trọ Đê</h2><small>Admin Console</small></div></div>
+    <nav class="nav">
+<a data-page="dashboard" href="adminPage.html"><span class="ico">⌂</span> Trang quản trị</a>
+<a data-page="pending" href="pending.html"><span class="ico">✓</span> Duyệt bài đăng</a>
+<a data-page="rooms" href="rooms.html"><span class="ico">▦</span> Quản lý phòng</a>
+<a data-page="users" href="users.html"><span class="ico">♙</span> Người dùng</a>
+</nav>
+    <div class="sidebar-bottom">
+      <div class="admin-user"><strong data-admin-name>Admin</strong><span data-admin-email></span></div>
+      <button id="btn-logout" class="logout-btn">Đăng xuất</button>
+    </div>
+  </aside>
+  <main class="main">
+    <header class="topbar">
+      <div style="display:flex;align-items:center;gap:12px"><button id="btn-menu" class="menu-btn">☰</button><h1>Trang quản trị</h1></div>
+      <span class="pill">ADMIN</span>
+    </header>
+    <section class="content">
+<div class="page-head">
+  <div><h2>Quản trị Trọ Đê</h2></div>
+</div>
+<div class="admin-menu-grid">
+  <a class="admin-menu-card urgent" href="pending.html"><span class="menu-card-icon">✓</span><div><h3>Duyệt bài đăng</h3><p>Phòng mới do người dùng đăng sẽ nằm ở đây với trạng thái <b>Chờ duyệt</b>. Duyệt xong mới xuất hiện cho người dùng khác xem.</p></div><span class="menu-card-arrow">→</span></a>
+  <a class="admin-menu-card" href="rooms.html"><span class="menu-card-icon">⌂</span><div><h3>Quản lý phòng</h3><p>Xem danh sách, sửa thông tin, mở chi tiết, duyệt, từ chối hoặc xóa phòng. Trạng thái đã cho thuê do chính người đăng cập nhật.</p></div><span class="menu-card-arrow">→</span></a>
+  <a class="admin-menu-card" href="users.html"><span class="menu-card-icon">♙</span><div><h3>Quản lý người dùng</h3><p>Sửa hồ sơ, khóa/mở khóa hoặc xóa người dùng trong collection <b>users</b>.</p></div><span class="menu-card-arrow">→</span></a>
+</div>
+</section>
+  </main>
+</div>
+<script type="module" src="../adminJS/dashboard.js"></script>
+</body>
+</html>

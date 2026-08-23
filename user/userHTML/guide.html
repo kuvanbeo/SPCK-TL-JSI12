@@ -1,0 +1,1422 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+
+    <meta
+        name="viewport"
+        content="width=device-width, initial-scale=1.0">
+
+    <title>Cách sử dụng - Trọ Đê</title>
+
+    <link
+        href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css"
+        rel="stylesheet">
+
+    <link
+        href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css"
+        rel="stylesheet">
+
+    <link
+        href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700;800&display=swap"
+        rel="stylesheet">
+
+    <style>
+        :root {
+            --main-color: #14566d;
+            --main-dark-color: #0c3b4d;
+            --accent-color: #ff7849;
+            --accent-dark-color: #eb6638;
+            --background-color: #f5f7f8;
+            --white-color: #ffffff;
+            --text-color: #20262d;
+            --gray-color: #6b7280;
+            --border-color: #e3e8eb;
+        }
+
+        * {
+            box-sizing: border-box;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            margin: 0;
+            font-family: "Be Vietnam Pro", sans-serif;
+            background-color: var(--background-color);
+            color: var(--text-color);
+        }
+
+        a {
+            text-decoration: none;
+        }
+
+        button {
+            font-family: inherit;
+        }
+
+        /* NAVBAR */
+
+        .main-navbar {
+            padding: 13px 0;
+            background-color: rgba(255, 255, 255, 0.97);
+            border-bottom: 1px solid var(--border-color);
+            backdrop-filter: blur(10px);
+        }
+
+        .navbar-brand {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            color: var(--main-color);
+            font-size: 22px;
+            font-weight: 800;
+        }
+
+        .navbar-brand:hover {
+            color: var(--main-color);
+        }
+
+        .brand-icon {
+            width: 42px;
+            height: 42px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border-radius: 11px;
+            background-color: var(--main-color);
+            color: white;
+            font-size: 20px;
+            transform: rotate(-3deg);
+        }
+
+        .navbar-nav {
+            gap: 5px;
+        }
+
+        .navbar-nav .nav-link {
+            padding: 9px 13px !important;
+            border-radius: 8px;
+            color: #4b5563;
+            font-size: 13px;
+            font-weight: 600;
+            transition: 0.2s ease;
+        }
+
+        .navbar-nav .nav-link:hover,
+        .navbar-nav .nav-link.active {
+            background-color: rgba(20, 86, 109, 0.08);
+            color: var(--main-color);
+        }
+
+        .btn-post-room {
+            display: flex;
+            align-items: center;
+            gap: 7px;
+            padding: 10px 15px;
+            border-radius: 8px;
+            background-color: var(--accent-color);
+            color: white;
+            font-size: 12px;
+            font-weight: 700;
+            transition:
+                transform 0.2s ease,
+                background-color 0.2s ease;
+        }
+
+        .btn-post-room:hover {
+            background-color: var(--accent-dark-color);
+            color: white;
+            transform: translateY(-3px);
+        }
+
+        .user-button {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            padding: 5px 9px 5px 5px;
+            border: 1px solid var(--border-color);
+            border-radius: 999px;
+            background-color: white;
+            color: var(--text-color);
+            cursor: pointer;
+        }
+
+        .user-button:hover {
+            background-color: #f3f7f8;
+            border-color: rgba(20, 86, 109, 0.3);
+        }
+
+        .user-avatar-default {
+            width: 35px;
+            height: 35px;
+            display: block;
+            flex-shrink: 0;
+            border-radius: 50%;
+            background-color: #d7dbe0;
+            object-fit: cover;
+            overflow: hidden;
+        }
+
+        .user-name {
+            max-width: 110px;
+            overflow: hidden;
+            font-size: 12px;
+            font-weight: 700;
+            text-overflow: ellipsis;
+            white-space: nowrap;
+        }
+
+        .dropdown-menu {
+            min-width: 205px;
+            margin-top: 10px !important;
+            padding: 8px;
+            border: 1px solid var(--border-color);
+            border-radius: 11px;
+            box-shadow: 0 12px 28px rgba(20, 86, 109, 0.1);
+        }
+
+        .dropdown-item {
+            display: flex;
+            align-items: center;
+            gap: 9px;
+            padding: 10px;
+            border-radius: 7px;
+            color: #4b5563;
+            font-size: 12px;
+        }
+
+        .dropdown-item:hover {
+            background-color: rgba(20, 86, 109, 0.08);
+            color: var(--main-color);
+        }
+
+        .dropdown-item.logout {
+            color: #dc3545;
+        }
+
+        .dropdown-item.logout:hover {
+            background-color: #fff1f2;
+            color: #dc3545;
+        }
+
+        /* HEADER */
+
+        .page-header {
+            padding: 70px 0 80px;
+            background:
+                linear-gradient(
+                    115deg,
+                    rgba(12, 59, 77, 0.97),
+                    rgba(20, 86, 109, 0.85)
+                ),
+                url("https://images.unsplash.com/photo-1524758631624-e2822e304c36?auto=format&fit=crop&w=1800&q=85");
+
+            background-size: cover;
+            background-position: center;
+            color: white;
+        }
+
+        .page-header-content {
+            max-width: 760px;
+        }
+
+        .page-label {
+            display: inline-flex;
+            align-items: center;
+            gap: 7px;
+            margin-bottom: 14px;
+            padding: 7px 12px;
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            border-radius: 999px;
+            background-color: rgba(255, 255, 255, 0.1);
+            font-size: 11px;
+            font-weight: 600;
+        }
+
+        .page-header h1 {
+            margin-bottom: 14px;
+            font-size: clamp(34px, 5vw, 52px);
+            line-height: 1.2;
+            font-weight: 800;
+        }
+
+        .page-header h1 span {
+            color: #ff9e7b;
+        }
+
+        .page-header p {
+            max-width: 650px;
+            margin: 0;
+            color: rgba(255, 255, 255, 0.75);
+            font-size: 14px;
+            line-height: 1.8;
+        }
+
+        /* CHỌN HƯỚNG DẪN */
+
+        .guide-nav-wrapper {
+            position: relative;
+            z-index: 2;
+            margin-top: -32px;
+        }
+
+        .guide-nav {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 14px;
+            padding: 17px;
+            border: 1px solid var(--border-color);
+            border-radius: 14px;
+            background-color: white;
+            box-shadow: 0 12px 28px rgba(20, 86, 109, 0.09);
+        }
+
+        .guide-nav-button {
+            display: flex;
+            align-items: center;
+            gap: 13px;
+            padding: 16px;
+            border: 1px solid var(--border-color);
+            border-radius: 10px;
+            background-color: white;
+            color: var(--text-color);
+            cursor: pointer;
+            text-align: left;
+            transition: 0.2s ease;
+        }
+
+        .guide-nav-button:hover,
+        .guide-nav-button.active {
+            border-color: var(--main-color);
+            background-color: rgba(20, 86, 109, 0.06);
+            transform: translateY(-2px);
+        }
+
+        .guide-nav-icon {
+            width: 42px;
+            height: 42px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            flex-shrink: 0;
+            border-radius: 10px;
+            background-color: rgba(20, 86, 109, 0.1);
+            color: var(--main-color);
+            font-size: 19px;
+        }
+
+        .guide-nav-text strong {
+            display: block;
+            margin-bottom: 4px;
+            font-size: 13px;
+        }
+
+        .guide-nav-text span {
+            color: var(--gray-color);
+            font-size: 10px;
+        }
+
+        /* NỘI DUNG */
+
+        .guide-section {
+            padding: 60px 0 80px;
+        }
+
+        .section-header {
+            max-width: 680px;
+            margin-bottom: 32px;
+        }
+
+        .section-label {
+            display: inline-flex;
+            align-items: center;
+            gap: 7px;
+            margin-bottom: 9px;
+            color: var(--accent-color);
+            font-size: 11px;
+            font-weight: 800;
+            letter-spacing: 0.7px;
+            text-transform: uppercase;
+        }
+
+        .section-title {
+            margin-bottom: 10px;
+            font-size: clamp(27px, 4vw, 38px);
+            font-weight: 800;
+        }
+
+        .section-description {
+            margin: 0;
+            color: var(--gray-color);
+            font-size: 13px;
+            line-height: 1.8;
+        }
+
+        .guide-content {
+            display: none;
+        }
+
+        .guide-content.active {
+            display: block;
+        }
+
+        .step-card {
+            position: relative;
+            height: 100%;
+            padding: 25px;
+            border: 1px solid var(--border-color);
+            border-radius: 13px;
+            background-color: white;
+            transition:
+                transform 0.25s ease,
+                box-shadow 0.25s ease;
+        }
+
+        .step-card:hover {
+            transform: translateY(-4px);
+            box-shadow: 0 12px 26px rgba(20, 86, 109, 0.09);
+        }
+
+        .step-number {
+            width: 42px;
+            height: 42px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-bottom: 18px;
+            border-radius: 50%;
+            background-color: var(--accent-color);
+            color: white;
+            font-size: 13px;
+            font-weight: 800;
+        }
+
+        .step-card h3 {
+            margin-bottom: 10px;
+            font-size: 17px;
+            font-weight: 800;
+        }
+
+        .step-card p {
+            margin-bottom: 15px;
+            color: var(--gray-color);
+            font-size: 12px;
+            line-height: 1.8;
+        }
+
+        .step-list {
+            display: grid;
+            gap: 9px;
+            margin: 0;
+            padding: 0;
+            list-style: none;
+        }
+
+        .step-list li {
+            display: flex;
+            align-items: flex-start;
+            gap: 8px;
+            color: #4b5563;
+            font-size: 11px;
+            line-height: 1.6;
+        }
+
+        .step-list i {
+            margin-top: 2px;
+            color: var(--main-color);
+        }
+
+        /* HƯỚNG DẪN NHANH */
+
+        .quick-guide {
+            margin-top: 52px;
+            padding: 34px;
+            border-radius: 15px;
+            background-color: var(--main-color);
+            color: white;
+        }
+
+        .quick-guide h2 {
+            margin-bottom: 11px;
+            font-size: 25px;
+            font-weight: 800;
+        }
+
+        .quick-guide p {
+            max-width: 700px;
+            margin-bottom: 22px;
+            color: rgba(255, 255, 255, 0.7);
+            font-size: 12px;
+            line-height: 1.8;
+        }
+
+        .quick-guide-buttons {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+        }
+
+        .btn-primary-guide,
+        .btn-secondary-guide {
+            display: inline-flex;
+            align-items: center;
+            gap: 7px;
+            padding: 11px 17px;
+            border-radius: 8px;
+            font-size: 11px;
+            font-weight: 700;
+            transition: 0.2s ease;
+        }
+
+        .btn-primary-guide {
+            background-color: var(--accent-color);
+            color: white;
+        }
+
+        .btn-primary-guide:hover {
+            background-color: var(--accent-dark-color);
+            color: white;
+            transform: translateY(-3px);
+        }
+
+        .btn-secondary-guide {
+            border: 1px solid rgba(255, 255, 255, 0.23);
+            background-color: rgba(255, 255, 255, 0.08);
+            color: white;
+        }
+
+        .btn-secondary-guide:hover {
+            background-color: rgba(255, 255, 255, 0.15);
+            color: white;
+            transform: translateY(-3px);
+        }
+
+        /* LƯU Ý */
+
+        .notice-section {
+            padding: 0 0 80px;
+        }
+
+        .notice-box {
+            padding: 25px;
+            border: 1px solid #f4d5c8;
+            border-radius: 13px;
+            background-color: #fff8f5;
+        }
+
+        .notice-box h2 {
+            display: flex;
+            align-items: center;
+            gap: 9px;
+            margin-bottom: 17px;
+            color: #b84c28;
+            font-size: 18px;
+            font-weight: 800;
+        }
+
+        .notice-list {
+            display: grid;
+            gap: 11px;
+            margin: 0;
+            padding: 0;
+            list-style: none;
+        }
+
+        .notice-list li {
+            display: flex;
+            align-items: flex-start;
+            gap: 9px;
+            color: #6b4c42;
+            font-size: 11px;
+            line-height: 1.7;
+        }
+
+        .notice-list i {
+            margin-top: 2px;
+            color: var(--accent-color);
+        }
+
+        /* FOOTER */
+
+        .footer {
+            padding: 28px 0;
+            background-color: var(--main-dark-color);
+            color: rgba(255, 255, 255, 0.55);
+            font-size: 10px;
+            text-align: center;
+        }
+
+        /* RESPONSIVE */
+
+        @media (max-width: 991px) {
+            .navbar-collapse {
+                margin-top: 14px;
+                padding: 15px;
+                border: 1px solid var(--border-color);
+                border-radius: 11px;
+                background-color: white;
+            }
+
+            .navbar-user-area {
+                margin-top: 13px;
+            }
+        }
+
+        @media (max-width: 767px) {
+            .page-header {
+                padding: 55px 0 70px;
+            }
+
+            .guide-nav {
+                grid-template-columns: 1fr;
+            }
+
+            .guide-section {
+                padding-top: 48px;
+            }
+
+            .quick-guide {
+                padding: 27px 22px;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .user-name {
+                display: none;
+            }
+
+            .page-header h1 {
+                font-size: 33px;
+            }
+
+            .guide-nav-text span {
+                display: none;
+            }
+
+            .quick-guide-buttons {
+                flex-direction: column;
+            }
+
+            .btn-primary-guide,
+            .btn-secondary-guide {
+                justify-content: center;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+<!-- NAVBAR ĐỒNG BỘ -->
+
+<nav class="navbar navbar-expand-lg main-navbar sticky-top">
+    <div class="container">
+
+        <a class="navbar-brand" href="homeMain.html">
+
+            <span class="brand-icon">
+                <i class="bi bi-house-heart-fill"></i>
+            </span>
+
+            Trọ Đê
+        </a>
+
+        <button
+            class="navbar-toggler"
+            type="button"
+            data-bs-toggle="collapse"
+            data-bs-target="#main-menu">
+
+            <span class="navbar-toggler-icon"></span>
+        </button>
+
+        <div class="collapse navbar-collapse" id="main-menu">
+
+            <ul class="navbar-nav mx-auto">
+
+                <li class="nav-item">
+                    <a class="nav-link" href="homeMain.html">
+                        Trang chủ
+                    </a>
+                </li>
+
+                <li class="nav-item">
+                    <a class="nav-link" href="findRoom.html">
+                        Tìm trọ
+                    </a>
+                </li>
+
+                <li class="nav-item">
+                    <a class="nav-link" href="areas.html">
+                        Khu vực
+                    </a>
+                </li>
+
+                <li class="nav-item">
+                    <a class="nav-link active" href="guide.html">
+                        Cách sử dụng
+                    </a>
+                </li>
+
+            </ul>
+
+            <div class="navbar-user-area d-flex align-items-center gap-2">
+
+                <a href="post-room.html" class="btn-post-room">
+                    <i class="bi bi-plus-circle"></i>
+                    Đăng tin
+                </a>
+
+                <div class="dropdown">
+
+                    <button
+                        class="user-button dropdown-toggle"
+                        type="button"
+                        data-bs-toggle="dropdown">
+
+                        <img
+                            id="user-avatar"
+                            class="user-avatar-default"
+                            src="https://cdn.jsdelivr.net/gh/alohe/avatars/png/vibrent_1.png"
+                            alt="Ảnh đại diện">
+
+                        <span class="user-name" id="user-name">
+                            Người dùng
+                        </span>
+
+                    </button>
+
+                    <ul class="dropdown-menu dropdown-menu-end">
+
+                        <li>
+                            <a class="dropdown-item" href="profile.html">
+                                <i class="bi bi-person"></i>
+                                Trang cá nhân
+                            </a>
+                        </li>
+
+                        <li>
+                            <a class="dropdown-item" href="favorite.html">
+                                <i class="bi bi-heart"></i>
+                                Phòng đã lưu
+                            </a>
+                        </li>
+
+                        <li>
+                            <a class="dropdown-item" href="my-posts.html">
+                                <i class="bi bi-card-list"></i>
+                                Tin đã đăng
+                            </a>
+                        </li>
+
+                        <li>
+                            <a class="dropdown-item" href="settings.html">
+                                <i class="bi bi-gear"></i>
+                                Cài đặt
+                            </a>
+                        </li>
+
+                        <li>
+                            <hr class="dropdown-divider">
+                        </li>
+
+                        <li>
+                            <a class="dropdown-item logout" id="btn-logout" href="../../login.html">
+                                <i class="bi bi-box-arrow-right"></i>
+                                Đăng xuất
+                            </a>
+                        </li>
+
+                    </ul>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </div>
+</nav>
+
+<!-- HEADER -->
+
+<header class="page-header">
+    <div class="container">
+
+        <div class="page-header-content">
+
+            <div class="page-label">
+                <i class="bi bi-lightbulb-fill"></i>
+                Dùng Trọ Đê cực đơn giản
+            </div>
+
+            <h1>
+                Chưa biết dùng?
+                <span>Xem là hiểu ngay</span>
+            </h1>
+
+            <p>
+                Chọn hướng dẫn dành cho người tìm trọ hoặc chủ nhà.
+                Mỗi bước đều được trình bày ngắn gọn và dễ làm theo.
+            </p>
+
+        </div>
+
+    </div>
+</header>
+
+<!-- CHỌN LOẠI HƯỚNG DẪN -->
+
+<section class="guide-nav-wrapper">
+    <div class="container">
+
+        <div class="guide-nav">
+
+            <button
+                class="guide-nav-button active"
+                data-guide="tenant">
+
+                <span class="guide-nav-icon">
+                    <i class="bi bi-search-heart"></i>
+                </span>
+
+                <span class="guide-nav-text">
+                    <strong>Dành cho người tìm trọ</strong>
+                    <span>Tìm, lọc, lưu và liên hệ phòng</span>
+                </span>
+
+            </button>
+
+            <button
+                class="guide-nav-button"
+                data-guide="owner">
+
+                <span class="guide-nav-icon">
+                    <i class="bi bi-house-add"></i>
+                </span>
+
+                <span class="guide-nav-text">
+                    <strong>Dành cho người đăng trọ</strong>
+                    <span>Tạo và quản lý tin cho thuê</span>
+                </span>
+
+            </button>
+
+        </div>
+
+    </div>
+</section>
+
+<!-- HƯỚNG DẪN -->
+
+<main class="guide-section">
+    <div class="container">
+
+        <!-- NGƯỜI TÌM TRỌ -->
+
+        <section
+            class="guide-content active"
+            id="tenant-guide">
+
+            <div class="section-header">
+
+                <span class="section-label">
+                    <i class="bi bi-search"></i>
+                    Người tìm trọ
+                </span>
+
+                <h2 class="section-title">
+                    Tìm được phòng phù hợp trong vài bước
+                </h2>
+
+                <p class="section-description">
+                    Bạn có thể chọn khu vực, lọc phòng theo nhu cầu,
+                    lưu phòng đang quan tâm và liên hệ chủ nhà.
+                </p>
+
+            </div>
+
+            <div class="row g-4">
+
+                <div class="col-lg-4 col-md-6">
+
+                    <div class="step-card">
+
+                        <div class="step-number">
+                            01
+                        </div>
+
+                        <h3>Vào trang Tìm trọ</h3>
+
+                        <p>
+                            Tại thanh menu, bấm vào mục
+                            <strong>Tìm trọ</strong> để mở toàn bộ
+                            danh sách phòng.
+                        </p>
+
+                        <ul class="step-list">
+                            <li>
+                                <i class="bi bi-check-circle-fill"></i>
+                                Xem tất cả phòng đang có.
+                            </li>
+
+                            <li>
+                                <i class="bi bi-check-circle-fill"></i>
+                                Xem giá và khu vực ngay trên card.
+                            </li>
+                        </ul>
+
+                    </div>
+
+                </div>
+
+                <div class="col-lg-4 col-md-6">
+
+                    <div class="step-card">
+
+                        <div class="step-number">
+                            02
+                        </div>
+
+                        <h3>Dùng bộ lọc</h3>
+
+                        <p>
+                            Chọn các điều kiện phù hợp với ngân sách
+                            và nhu cầu cá nhân.
+                        </p>
+
+                        <ul class="step-list">
+                            <li>
+                                <i class="bi bi-check-circle-fill"></i>
+                                Lọc theo quận và mức giá.
+                            </li>
+
+                            <li>
+                                <i class="bi bi-check-circle-fill"></i>
+                                Chọn diện tích và loại phòng.
+                            </li>
+
+                            <li>
+                                <i class="bi bi-check-circle-fill"></i>
+                                Chọn Wifi, máy lạnh, WC riêng.
+                            </li>
+                        </ul>
+
+                    </div>
+
+                </div>
+
+                <div class="col-lg-4 col-md-6">
+
+                    <div class="step-card">
+
+                        <div class="step-number">
+                            03
+                        </div>
+
+                        <h3>Xem phòng chi tiết</h3>
+
+                        <p>
+                            Bấm nút <strong>Xem chi tiết</strong>
+                            để kiểm tra đầy đủ thông tin phòng.
+                        </p>
+
+                        <ul class="step-list">
+                            <li>
+                                <i class="bi bi-check-circle-fill"></i>
+                                Hình ảnh và diện tích phòng.
+                            </li>
+
+                            <li>
+                                <i class="bi bi-check-circle-fill"></i>
+                                Tiền điện, nước và tiền cọc.
+                            </li>
+
+                            <li>
+                                <i class="bi bi-check-circle-fill"></i>
+                                Tiện nghi và quy định thuê.
+                            </li>
+                        </ul>
+
+                    </div>
+
+                </div>
+
+                <div class="col-lg-4 col-md-6">
+
+                    <div class="step-card">
+
+                        <div class="step-number">
+                            04
+                        </div>
+
+                        <h3>Lưu phòng yêu thích</h3>
+
+                        <p>
+                            Bấm vào biểu tượng trái tim để lưu lại
+                            những phòng bạn đang quan tâm.
+                        </p>
+
+                        <ul class="step-list">
+                            <li>
+                                <i class="bi bi-check-circle-fill"></i>
+                                Xem lại trong mục Phòng đã lưu.
+                            </li>
+
+                            <li>
+                                <i class="bi bi-check-circle-fill"></i>
+                                Dễ so sánh nhiều phòng với nhau.
+                            </li>
+                        </ul>
+
+                    </div>
+
+                </div>
+
+                <div class="col-lg-4 col-md-6">
+
+                    <div class="step-card">
+
+                        <div class="step-number">
+                            05
+                        </div>
+
+                        <h3>Liên hệ chủ nhà</h3>
+
+                        <p>
+                            Khi thấy phòng phù hợp, bấm nút
+                            <strong>Liên hệ</strong> để hỏi thêm.
+                        </p>
+
+                        <ul class="step-list">
+                            <li>
+                                <i class="bi bi-check-circle-fill"></i>
+                                Hỏi phòng còn trống hay không.
+                            </li>
+
+                            <li>
+                                <i class="bi bi-check-circle-fill"></i>
+                                Hẹn thời gian đến xem phòng.
+                            </li>
+                        </ul>
+
+                    </div>
+
+                </div>
+
+                <div class="col-lg-4 col-md-6">
+
+                    <div class="step-card">
+
+                        <div class="step-number">
+                            06
+                        </div>
+
+                        <h3>Kiểm tra trước khi cọc</h3>
+
+                        <p>
+                            Không nên chuyển tiền cọc khi chưa xác minh
+                            rõ phòng và thông tin chủ nhà.
+                        </p>
+
+                        <ul class="step-list">
+                            <li>
+                                <i class="bi bi-check-circle-fill"></i>
+                                Xem phòng trực tiếp.
+                            </li>
+
+                            <li>
+                                <i class="bi bi-check-circle-fill"></i>
+                                Đọc kỹ hợp đồng thuê.
+                            </li>
+
+                            <li>
+                                <i class="bi bi-check-circle-fill"></i>
+                                Yêu cầu biên nhận khi đặt cọc.
+                            </li>
+                        </ul>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+        </section>
+
+        <!-- NGƯỜI ĐĂNG TRỌ -->
+
+        <section
+            class="guide-content"
+            id="owner-guide">
+
+            <div class="section-header">
+
+                <span class="section-label">
+                    <i class="bi bi-house-add"></i>
+                    Người đăng trọ
+                </span>
+
+                <h2 class="section-title">
+                    Đăng phòng cho thuê nhanh và rõ ràng
+                </h2>
+
+                <p class="section-description">
+                    Chủ nhà có thể tạo tin, thêm hình ảnh,
+                    nhập giá thuê và quản lý những tin đã đăng.
+                </p>
+
+            </div>
+
+            <div class="row g-4">
+
+                <div class="col-lg-4 col-md-6">
+
+                    <div class="step-card">
+
+                        <div class="step-number">
+                            01
+                        </div>
+
+                        <h3>Bấm nút Đăng tin</h3>
+
+                        <p>
+                            Bấm nút màu cam trên thanh menu
+                            để mở trang đăng phòng.
+                        </p>
+
+                        <ul class="step-list">
+                            <li>
+                                <i class="bi bi-check-circle-fill"></i>
+                                Tài khoản cần đăng nhập.
+                            </li>
+
+                            <li>
+                                <i class="bi bi-check-circle-fill"></i>
+                                Chuẩn bị thông tin căn phòng.
+                            </li>
+                        </ul>
+
+                    </div>
+
+                </div>
+
+                <div class="col-lg-4 col-md-6">
+
+                    <div class="step-card">
+
+                        <div class="step-number">
+                            02
+                        </div>
+
+                        <h3>Nhập thông tin phòng</h3>
+
+                        <p>
+                            Điền tên phòng, khu vực, diện tích
+                            và mức giá cho thuê.
+                        </p>
+
+                        <ul class="step-list">
+                            <li>
+                                <i class="bi bi-check-circle-fill"></i>
+                                Địa chỉ phải rõ ràng.
+                            </li>
+
+                            <li>
+                                <i class="bi bi-check-circle-fill"></i>
+                                Giá thuê phải chính xác.
+                            </li>
+
+                            <li>
+                                <i class="bi bi-check-circle-fill"></i>
+                                Ghi rõ tiền điện, nước và cọc.
+                            </li>
+                        </ul>
+
+                    </div>
+
+                </div>
+
+                <div class="col-lg-4 col-md-6">
+
+                    <div class="step-card">
+
+                        <div class="step-number">
+                            03
+                        </div>
+
+                        <h3>Thêm hình ảnh thật</h3>
+
+                        <p>
+                            Dùng hình ảnh đúng với căn phòng
+                            để người thuê dễ đánh giá.
+                        </p>
+
+                        <ul class="step-list">
+                            <li>
+                                <i class="bi bi-check-circle-fill"></i>
+                                Chụp đủ góc phòng.
+                            </li>
+
+                            <li>
+                                <i class="bi bi-check-circle-fill"></i>
+                                Ảnh sáng và rõ nét.
+                            </li>
+
+                            <li>
+                                <i class="bi bi-check-circle-fill"></i>
+                                Không dùng ảnh phòng khác.
+                            </li>
+                        </ul>
+
+                    </div>
+
+                </div>
+
+                <div class="col-lg-4 col-md-6">
+
+                    <div class="step-card">
+
+                        <div class="step-number">
+                            04
+                        </div>
+
+                        <h3>Chọn tiện nghi</h3>
+
+                        <p>
+                            Đánh dấu những tiện nghi thực tế
+                            mà phòng đang có.
+                        </p>
+
+                        <ul class="step-list">
+                            <li>
+                                <i class="bi bi-check-circle-fill"></i>
+                                Wifi và máy lạnh.
+                            </li>
+
+                            <li>
+                                <i class="bi bi-check-circle-fill"></i>
+                                Chỗ giữ xe và WC riêng.
+                            </li>
+
+                            <li>
+                                <i class="bi bi-check-circle-fill"></i>
+                                Nội thất, thang máy, an ninh.
+                            </li>
+                        </ul>
+
+                    </div>
+
+                </div>
+
+                <div class="col-lg-4 col-md-6">
+
+                    <div class="step-card">
+
+                        <div class="step-number">
+                            05
+                        </div>
+
+                        <h3>Kiểm tra và đăng</h3>
+
+                        <p>
+                            Xem lại toàn bộ thông tin trước
+                            khi bấm nút đăng phòng.
+                        </p>
+
+                        <ul class="step-list">
+                            <li>
+                                <i class="bi bi-check-circle-fill"></i>
+                                Kiểm tra lỗi chính tả.
+                            </li>
+
+                            <li>
+                                <i class="bi bi-check-circle-fill"></i>
+                                Kiểm tra giá và số điện thoại.
+                            </li>
+
+                            <li>
+                                <i class="bi bi-check-circle-fill"></i>
+                                Không ghi thông tin sai lệch.
+                            </li>
+                        </ul>
+
+                    </div>
+
+                </div>
+
+                <div class="col-lg-4 col-md-6">
+
+                    <div class="step-card">
+
+                        <div class="step-number">
+                            06
+                        </div>
+
+                        <h3>Quản lý tin đã đăng</h3>
+
+                        <p>
+                            Vào mục <strong>Tin đã đăng</strong>
+                            để chỉnh sửa hoặc xóa tin.
+                        </p>
+
+                        <ul class="step-list">
+                            <li>
+                                <i class="bi bi-check-circle-fill"></i>
+                                Cập nhật khi phòng đã cho thuê.
+                            </li>
+
+                            <li>
+                                <i class="bi bi-check-circle-fill"></i>
+                                Sửa giá hoặc tiện nghi.
+                            </li>
+
+                            <li>
+                                <i class="bi bi-check-circle-fill"></i>
+                                Xóa tin không còn sử dụng.
+                            </li>
+                        </ul>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+        </section>
+
+        <!-- NÚT NHANH -->
+
+        <div class="quick-guide">
+
+            <h2>
+                Bắt đầu sử dụng Trọ Đê
+            </h2>
+
+            <p>
+                Bạn có thể xem toàn bộ phòng đang đăng hoặc tự tạo
+                một tin cho thuê mới ngay bây giờ.
+            </p>
+
+            <div class="quick-guide-buttons">
+
+                <a
+                    href="findRoom.html"
+                    class="btn-primary-guide">
+
+                    <i class="bi bi-search"></i>
+                    Tìm phòng trọ
+                </a>
+
+                <a
+                    href="post-room.html"
+                    class="btn-secondary-guide">
+
+                    <i class="bi bi-plus-circle"></i>
+                    Đăng phòng cho thuê
+                </a>
+
+            </div>
+
+        </div>
+
+    </div>
+</main>
+
+<!-- LƯU Ý AN TOÀN -->
+
+<section class="notice-section">
+    <div class="container">
+
+        <div class="notice-box">
+
+            <h2>
+                <i class="bi bi-shield-exclamation"></i>
+                Lưu ý khi thuê phòng
+            </h2>
+
+            <ul class="notice-list">
+
+                <li>
+                    <i class="bi bi-check-circle-fill"></i>
+
+                    Không chuyển tiền cọc khi chưa xem phòng
+                    và xác minh thông tin người cho thuê.
+                </li>
+
+                <li>
+                    <i class="bi bi-check-circle-fill"></i>
+
+                    Kiểm tra kỹ tiền điện, nước, phí gửi xe,
+                    Internet và các chi phí phát sinh.
+                </li>
+
+                <li>
+                    <i class="bi bi-check-circle-fill"></i>
+
+                    Đọc kỹ thời hạn thuê, điều kiện trả phòng
+                    và quy định hoàn tiền cọc.
+                </li>
+
+                <li>
+                    <i class="bi bi-check-circle-fill"></i>
+
+                    Nên có hợp đồng hoặc giấy xác nhận rõ ràng
+                    khi đặt cọc và thanh toán.
+                </li>
+
+            </ul>
+
+        </div>
+
+    </div>
+</section>
+
+<footer class="footer">
+    © 2026 Trọ Đê. Tìm trọ dễ hơn, ở vui hơn.
+</footer>
+
+
+<script src="../../app-ui.js"></script>
+<script type="module" src="../userJS/auth-guard.js"></script>
+<script
+    src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js">
+</script>
+
+<script>
+    const guideButtons =
+        document.querySelectorAll(".guide-nav-button");
+
+    const tenantGuide =
+        document.getElementById("tenant-guide");
+
+    const ownerGuide =
+        document.getElementById("owner-guide");
+
+    guideButtons.forEach(function (button) {
+        button.addEventListener("click", function () {
+            guideButtons.forEach(function (item) {
+                item.classList.remove("active");
+            });
+
+            button.classList.add("active");
+
+            const selectedGuide = button.dataset.guide;
+
+            if (selectedGuide === "tenant") {
+                tenantGuide.classList.add("active");
+                ownerGuide.classList.remove("active");
+            } else {
+                ownerGuide.classList.add("active");
+                tenantGuide.classList.remove("active");
+            }
+        });
+    });
+</script>
+<script type="module" src="../userJS/scripts.js"></script>
+</body>
+</html>
+```

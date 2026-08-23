@@ -1,0 +1,37 @@
+<!doctype html>
+<html lang="vi">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Duyệt bài đăng | Trọ Đê Admin</title>
+  <link rel="stylesheet" href="../admin.css">
+</head>
+<body>
+<div class="admin-shell">
+  <aside class="sidebar">
+    <div class="brand"><div class="brand-logo">T</div><div><h2>Trọ Đê</h2><small>Admin Console</small></div></div>
+    <nav class="nav">
+<a data-page="dashboard" href="adminPage.html"><span class="ico">⌂</span> Trang quản trị</a>
+<a data-page="pending" href="pending.html"><span class="ico">✓</span> Duyệt bài đăng</a>
+<a data-page="rooms" href="rooms.html"><span class="ico">▦</span> Quản lý phòng</a>
+<a data-page="users" href="users.html"><span class="ico">♙</span> Người dùng</a>
+</nav>
+    <div class="sidebar-bottom">
+      <div class="admin-user"><strong data-admin-name>Admin</strong><span data-admin-email></span></div>
+      <button id="btn-logout" class="logout-btn">Đăng xuất</button>
+    </div>
+  </aside>
+  <main class="main">
+    <header class="topbar">
+      <div style="display:flex;align-items:center;gap:12px"><button id="btn-menu" class="menu-btn">☰</button><h1>Duyệt bài đăng</h1></div>
+      <span class="pill">ADMIN</span>
+    </header>
+    <section class="content">
+<div class="page-head"><div><h2>Bài đăng chờ duyệt</h2></div></div>
+<div class="toolbar"><div class="search"><span>⌕</span><input id="search" placeholder="Tìm phòng đang chờ duyệt..."></div></div>
+<div class="card"><div class="table-wrap"><table class="data-table"><thead><tr><th>Phòng</th><th>Chủ đăng</th><th>Giá / diện tích</th><th>Ngày đăng</th><th>Thao tác</th></tr></thead><tbody id="pending-body"><tr><td colspan="5" class="empty">Đang tải...</td></tr></tbody></table></div></div></section>
+  </main>
+</div>
+<script type="module" src="../adminJS/pending.js"></script>
+</body>
+</html>

@@ -1,0 +1,1272 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+
+    <meta
+        name="viewport"
+        content="width=device-width, initial-scale=1.0">
+
+    <title>Tìm trọ - Trọ Đê</title>
+
+    <link
+        href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css"
+        rel="stylesheet">
+
+    <link
+        href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css"
+        rel="stylesheet">
+
+    <link
+        href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700;800&display=swap"
+        rel="stylesheet">
+
+    <style>
+        :root {
+            --main-color: #14566d;
+            --main-dark-color: #0c3b4d;
+            --accent-color: #ff7849;
+            --accent-dark-color: #eb6638;
+            --background-color: #f5f7f8;
+            --white-color: #ffffff;
+            --text-color: #20262d;
+            --gray-color: #6b7280;
+            --border-color: #e3e8eb;
+        }
+
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            margin: 0;
+            font-family: "Be Vietnam Pro", sans-serif;
+            background-color: var(--background-color);
+            color: var(--text-color);
+        }
+
+        a {
+            text-decoration: none;
+        }
+
+        button,
+        input,
+        select {
+            font-family: inherit;
+        }
+
+        /* NAVBAR */
+
+        .main-navbar {
+            padding: 13px 0;
+            background-color: rgba(255, 255, 255, 0.97);
+            border-bottom: 1px solid var(--border-color);
+            backdrop-filter: blur(10px);
+        }
+
+        .navbar-brand {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            color: var(--main-color);
+            font-size: 22px;
+            font-weight: 800;
+        }
+
+        .navbar-brand:hover {
+            color: var(--main-color);
+        }
+
+        .brand-icon {
+            width: 42px;
+            height: 42px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border-radius: 11px;
+            background-color: var(--main-color);
+            color: white;
+            font-size: 20px;
+            transform: rotate(-3deg);
+        }
+
+        .navbar-nav {
+            gap: 5px;
+        }
+
+        .navbar-nav .nav-link {
+            padding: 9px 13px !important;
+            border-radius: 8px;
+            color: #4b5563;
+            font-size: 13px;
+            font-weight: 600;
+            transition: 0.2s ease;
+        }
+
+        .navbar-nav .nav-link:hover,
+        .navbar-nav .nav-link.active {
+            background-color: rgba(20, 86, 109, 0.08);
+            color: var(--main-color);
+        }
+
+        .btn-post-room {
+            display: flex;
+            align-items: center;
+            gap: 7px;
+            padding: 10px 15px;
+            border-radius: 8px;
+            background-color: var(--accent-color);
+            color: white;
+            font-size: 12px;
+            font-weight: 700;
+            transition:
+                transform 0.2s ease,
+                background-color 0.2s ease;
+        }
+
+        .btn-post-room:hover {
+            background-color: var(--accent-dark-color);
+            color: white;
+            transform: translateY(-3px);
+        }
+
+        .user-button {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            padding: 5px 9px 5px 5px;
+            border: 1px solid var(--border-color);
+            border-radius: 999px;
+            background-color: white;
+            color: var(--text-color);
+            cursor: pointer;
+        }
+
+        .user-button:hover {
+            background-color: #f3f7f8;
+            border-color: rgba(20, 86, 109, 0.3);
+        }
+
+        .user-avatar-default {
+            width: 35px;
+            height: 35px;
+            display: block;
+            flex-shrink: 0;
+            border-radius: 50%;
+            background-color: #d7dbe0;
+            object-fit: cover;
+            overflow: hidden;
+        }
+
+        .user-name {
+            max-width: 110px;
+            overflow: hidden;
+            font-size: 12px;
+            font-weight: 700;
+            text-overflow: ellipsis;
+            white-space: nowrap;
+        }
+
+        .dropdown-menu {
+            min-width: 205px;
+            margin-top: 10px !important;
+            padding: 8px;
+            border: 1px solid var(--border-color);
+            border-radius: 11px;
+            box-shadow: 0 12px 28px rgba(20, 86, 109, 0.1);
+        }
+
+        .dropdown-item {
+            display: flex;
+            align-items: center;
+            gap: 9px;
+            padding: 10px;
+            border-radius: 7px;
+            color: #4b5563;
+            font-size: 12px;
+        }
+
+        .dropdown-item:hover {
+            background-color: rgba(20, 86, 109, 0.08);
+            color: var(--main-color);
+        }
+
+        .dropdown-item.logout {
+            color: #dc3545;
+        }
+
+        .dropdown-item.logout:hover {
+            background-color: #fff1f2;
+            color: #dc3545;
+        }
+
+        /* PHẦN ĐẦU */
+
+        .page-header {
+            padding: 52px 0 34px;
+            background:
+                linear-gradient(
+                    115deg,
+                    var(--main-dark-color),
+                    var(--main-color)
+                );
+            color: white;
+        }
+
+        .page-header-content {
+            max-width: 700px;
+        }
+
+        .page-label {
+            display: inline-flex;
+            align-items: center;
+            gap: 7px;
+            margin-bottom: 13px;
+            padding: 7px 12px;
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            border-radius: 999px;
+            background-color: rgba(255, 255, 255, 0.09);
+            font-size: 11px;
+            font-weight: 600;
+        }
+
+        .page-header h1 {
+            margin-bottom: 12px;
+            font-size: clamp(31px, 5vw, 47px);
+            font-weight: 800;
+        }
+
+        .page-header p {
+            max-width: 630px;
+            margin: 0;
+            color: rgba(255, 255, 255, 0.73);
+            font-size: 13px;
+            line-height: 1.8;
+        }
+
+        /* BỘ LỌC */
+
+        .search-page {
+            padding: 34px 0 75px;
+        }
+
+        .filter-panel {
+            position: sticky;
+            top: 90px;
+            padding: 22px;
+            border: 1px solid var(--border-color);
+            border-radius: 13px;
+            background-color: white;
+        }
+
+        .filter-heading {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            margin-bottom: 21px;
+        }
+
+        .filter-heading h2 {
+            margin: 0;
+            font-size: 18px;
+            font-weight: 800;
+        }
+
+        .btn-reset {
+            padding: 0;
+            border: none;
+            background-color: transparent;
+            color: var(--accent-color);
+            font-size: 11px;
+            font-weight: 700;
+        }
+
+        .filter-group {
+            margin-bottom: 18px;
+        }
+
+        .filter-group-title {
+            display: block;
+            margin-bottom: 8px;
+            color: #374151;
+            font-size: 12px;
+            font-weight: 700;
+        }
+
+        .filter-control {
+            width: 100%;
+            min-height: 44px;
+            padding: 10px 12px;
+            border: 1px solid var(--border-color);
+            border-radius: 8px;
+            background-color: white;
+            color: #374151;
+            font-size: 12px;
+            outline: none;
+        }
+
+        .filter-control:focus {
+            border-color: var(--main-color);
+            box-shadow: 0 0 0 3px rgba(20, 86, 109, 0.08);
+        }
+
+        .keyword-box {
+            position: relative;
+        }
+
+        .keyword-box i {
+            position: absolute;
+            top: 50%;
+            left: 13px;
+            color: #9ca3af;
+            transform: translateY(-50%);
+        }
+
+        .keyword-box input {
+            padding-left: 38px;
+        }
+
+        .checkbox-list {
+            display: grid;
+            gap: 10px;
+        }
+
+        .filter-checkbox {
+            display: flex;
+            align-items: center;
+            gap: 9px;
+            color: #4b5563;
+            font-size: 11px;
+            cursor: pointer;
+        }
+
+        .filter-checkbox input {
+            width: 16px;
+            height: 16px;
+            flex-shrink: 0;
+            accent-color: var(--main-color);
+        }
+
+        .filter-divider {
+            margin: 20px 0;
+            border-color: var(--border-color);
+            opacity: 1;
+        }
+
+        .btn-apply-filter {
+            width: 100%;
+            min-height: 45px;
+            border: none;
+            border-radius: 8px;
+            background-color: var(--accent-color);
+            color: white;
+            font-size: 12px;
+            font-weight: 700;
+            transition:
+                transform 0.2s ease,
+                background-color 0.2s ease;
+        }
+
+        .btn-apply-filter:hover {
+            background-color: var(--accent-dark-color);
+            transform: translateY(-3px);
+        }
+
+        /* KẾT QUẢ */
+
+        .result-topbar {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 15px;
+            margin-bottom: 21px;
+        }
+
+        .result-count h2 {
+            margin-bottom: 5px;
+            font-size: 22px;
+            font-weight: 800;
+        }
+
+        .result-count p {
+            margin: 0;
+            color: var(--gray-color);
+            font-size: 11px;
+        }
+
+        .sort-select {
+            width: 190px;
+            min-height: 42px;
+            padding: 9px 11px;
+            border: 1px solid var(--border-color);
+            border-radius: 8px;
+            background-color: white;
+            color: #4b5563;
+            font-size: 11px;
+            outline: none;
+        }
+
+        .active-filter-list {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+            margin-bottom: 21px;
+        }
+
+        .filter-chip {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            padding: 7px 10px;
+            border-radius: 999px;
+            background-color: rgba(20, 86, 109, 0.09);
+            color: var(--main-color);
+            font-size: 10px;
+            font-weight: 600;
+        }
+
+        /* CARD TRỌ */
+
+        .room-card {
+            height: 100%;
+            border: 1px solid var(--border-color);
+            border-radius: 13px;
+            background-color: white;
+            overflow: hidden;
+            transition:
+                transform 0.25s ease,
+                box-shadow 0.25s ease;
+        }
+
+        .room-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 13px 28px rgba(20, 86, 109, 0.1);
+        }
+
+        .room-image {
+            position: relative;
+            aspect-ratio: 16 / 9;
+            overflow: hidden;
+        }
+
+        .room-image img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.35s ease;
+        }
+
+        .room-card:hover .room-image img {
+            transform: scale(1.04);
+        }
+
+        .room-badge {
+            position: absolute;
+            top: 13px;
+            left: 13px;
+            padding: 6px 9px;
+            border-radius: 6px;
+            background-color: var(--accent-color);
+            color: white;
+            font-size: 9px;
+            font-weight: 800;
+        }
+
+        .room-badge.verified {
+            background-color: var(--main-color);
+        }
+
+        .favorite-button {
+            position: absolute;
+            top: 11px;
+            right: 11px;
+            width: 36px;
+            height: 36px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border: none;
+            border-radius: 50%;
+            background-color: rgba(255, 255, 255, 0.94);
+            color: #4b5563;
+            font-size: 16px;
+            cursor: pointer;
+            transition: 0.2s ease;
+        }
+
+        .favorite-button:hover {
+            color: #ef4444;
+            transform: scale(1.08);
+        }
+
+        .favorite-button.active {
+            background-color: #fff1f2;
+            color: #ef4444;
+        }
+
+        .room-content {
+            padding: 18px;
+        }
+
+        .room-price-row {
+            display: flex;
+            align-items: flex-start;
+            justify-content: space-between;
+            gap: 10px;
+            margin-bottom: 8px;
+        }
+
+        .room-price {
+            color: var(--accent-color);
+            font-size: 19px;
+            font-weight: 800;
+        }
+
+        .room-price span {
+            color: var(--gray-color);
+            font-size: 9px;
+            font-weight: 500;
+        }
+
+        .room-area {
+            padding: 5px 7px;
+            border-radius: 6px;
+            background-color: #f1f5f6;
+            color: var(--main-color);
+            font-size: 9px;
+            font-weight: 700;
+        }
+
+        .room-title {
+            margin-bottom: 8px;
+            font-size: 15px;
+            line-height: 1.5;
+            font-weight: 700;
+        }
+
+        .room-address {
+            display: flex;
+            align-items: flex-start;
+            gap: 6px;
+            min-height: 39px;
+            margin-bottom: 13px;
+            color: var(--gray-color);
+            font-size: 10px;
+            line-height: 1.6;
+        }
+
+        .room-address i {
+            margin-top: 2px;
+            color: var(--main-color);
+        }
+
+        .room-cost-list {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 7px;
+            margin-bottom: 13px;
+        }
+
+        .room-cost-item {
+            padding: 8px 6px;
+            border-radius: 7px;
+            background-color: #f5f7f8;
+            text-align: center;
+        }
+
+        .room-cost-item span {
+            display: block;
+            margin-bottom: 3px;
+            color: var(--gray-color);
+            font-size: 8px;
+        }
+
+        .room-cost-item strong {
+            display: block;
+            color: #374151;
+            font-size: 9px;
+            font-weight: 700;
+        }
+
+        .amenity-list {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 6px;
+            min-height: 56px;
+            margin-bottom: 14px;
+        }
+
+        .amenity-item {
+            display: inline-flex;
+            align-items: center;
+            gap: 4px;
+            padding: 6px 7px;
+            border-radius: 6px;
+            background-color: rgba(20, 86, 109, 0.07);
+            color: #52616a;
+            font-size: 8px;
+        }
+
+        .room-footer {
+            display: flex;
+            gap: 8px;
+            padding-top: 13px;
+            border-top: 1px solid var(--border-color);
+        }
+
+        .btn-view-room {
+            flex: 1;
+            padding: 10px 11px;
+            border: 1px solid var(--main-color);
+            border-radius: 8px;
+            background-color: white;
+            color: var(--main-color);
+            font-size: 10px;
+            font-weight: 700;
+            text-align: center;
+            transition:
+                transform 0.2s ease,
+                background-color 0.2s ease,
+                color 0.2s ease;
+        }
+
+        .btn-view-room:hover {
+            background-color: var(--main-color);
+            color: white;
+            transform: translateY(-2px);
+        }
+
+        .btn-contact-room {
+            flex: 1;
+            padding: 10px 11px;
+            border: none;
+            border-radius: 8px;
+            background-color: var(--accent-color);
+            color: white;
+            font-size: 10px;
+            font-weight: 700;
+            text-align: center;
+            transition:
+                transform 0.2s ease,
+                background-color 0.2s ease;
+        }
+
+        .btn-contact-room:hover {
+            background-color: var(--accent-dark-color);
+            color: white;
+            transform: translateY(-2px);
+        }
+
+        /* KHÔNG CÓ KẾT QUẢ */
+
+        .empty-result {
+            display: none;
+            padding: 70px 20px;
+            border: 1px dashed #cfd8dc;
+            border-radius: 13px;
+            background-color: white;
+            text-align: center;
+        }
+
+        .empty-icon {
+            width: 68px;
+            height: 68px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto 17px;
+            border-radius: 50%;
+            background-color: rgba(20, 86, 109, 0.08);
+            color: var(--main-color);
+            font-size: 27px;
+        }
+
+        .empty-result h3 {
+            margin-bottom: 8px;
+            font-size: 18px;
+            font-weight: 800;
+        }
+
+        .empty-result p {
+            margin: 0;
+            color: var(--gray-color);
+            font-size: 11px;
+        }
+
+        /* FOOTER */
+
+        .footer {
+            padding: 28px 0;
+            background-color: var(--main-dark-color);
+            color: rgba(255, 255, 255, 0.58);
+            font-size: 10px;
+            text-align: center;
+        }
+
+        /* RESPONSIVE */
+
+        @media (max-width: 991px) {
+            .navbar-collapse {
+                margin-top: 14px;
+                padding: 15px;
+                border: 1px solid var(--border-color);
+                border-radius: 11px;
+                background-color: white;
+            }
+
+            .navbar-user-area {
+                margin-top: 13px;
+            }
+
+            .filter-panel {
+                position: static;
+                margin-bottom: 25px;
+            }
+        }
+
+        @media (max-width: 767px) {
+            .page-header {
+                padding: 41px 0 28px;
+            }
+
+            .search-page {
+                padding-top: 24px;
+            }
+
+            .result-topbar {
+                align-items: flex-start;
+                flex-direction: column;
+            }
+
+            .sort-select {
+                width: 100%;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .user-name {
+                display: none;
+            }
+
+            .page-header h1 {
+                font-size: 31px;
+            }
+
+            .room-cost-list {
+                grid-template-columns: 1fr 1fr;
+            }
+
+            .room-cost-item:last-child {
+                grid-column: 1 / -1;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+<!-- NAVBAR -->
+
+<nav class="navbar navbar-expand-lg main-navbar sticky-top">
+    <div class="container">
+
+        <a class="navbar-brand" href="homeMain.html">
+
+            <span class="brand-icon">
+                <i class="bi bi-house-heart-fill"></i>
+            </span>
+
+            Trọ Đê
+        </a>
+
+        <button
+            class="navbar-toggler"
+            type="button"
+            data-bs-toggle="collapse"
+            data-bs-target="#main-menu">
+
+            <span class="navbar-toggler-icon"></span>
+        </button>
+
+        <div class="collapse navbar-collapse" id="main-menu">
+
+            <ul class="navbar-nav mx-auto">
+
+                <li class="nav-item">
+                    <a class="nav-link" href="homeMain.html">
+                        Trang chủ
+                    </a>
+                </li>
+
+                <li class="nav-item">
+                    <a class="nav-link active" href="findRoom.html">
+                        Tìm trọ
+                    </a>
+                </li>
+
+                <li class="nav-item">
+                    <a class="nav-link" href="areas.html">
+                        Khu vực
+                    </a>
+                </li>
+
+                <li class="nav-item">
+                    <a class="nav-link" href="guide.html">
+                        Cách sử dụng
+                    </a>
+                </li>
+
+            </ul>
+
+            <div class="navbar-user-area d-flex align-items-center gap-2">
+
+                <a href="post-room.html" class="btn-post-room">
+                    <i class="bi bi-plus-circle"></i>
+                    Đăng tin
+                </a>
+
+                <div class="dropdown">
+
+                    <button
+                        class="user-button dropdown-toggle"
+                        type="button"
+                        data-bs-toggle="dropdown">
+
+                        <img
+                            id="user-avatar"
+                            class="user-avatar-default"
+                            src="https://cdn.jsdelivr.net/gh/alohe/avatars/png/vibrent_1.png"
+                            alt="Ảnh đại diện">
+
+                        <span class="user-name" id="user-name">
+                            Người dùng
+                        </span>
+
+                    </button>
+
+                    <ul class="dropdown-menu dropdown-menu-end">
+
+                        <li>
+                            <a class="dropdown-item" href="profile.html">
+                                <i class="bi bi-person"></i>
+                                Trang cá nhân
+                            </a>
+                        </li>
+
+                        <li>
+                            <a class="dropdown-item" href="favorite.html">
+                                <i class="bi bi-heart"></i>
+                                Phòng đã lưu
+                            </a>
+                        </li>
+
+                        <li>
+                            <a class="dropdown-item" href="my-posts.html">
+                                <i class="bi bi-card-list"></i>
+                                Tin đã đăng
+                            </a>
+                        </li>
+
+                        <li>
+                            <a class="dropdown-item" href="settings.html">
+                                <i class="bi bi-gear"></i>
+                                Cài đặt
+                            </a>
+                        </li>
+
+                        <li>
+                            <hr class="dropdown-divider">
+                        </li>
+
+                        <li>
+                            <a class="dropdown-item logout" id="btn-logout" href="../../login.html">
+                                <i class="bi bi-box-arrow-right"></i>
+                                Đăng xuất
+                            </a>
+                        </li>
+
+                    </ul>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </div>
+</nav>
+
+<!-- PHẦN ĐẦU -->
+
+<header class="page-header">
+    <div class="container">
+
+        <div class="page-header-content">
+
+            <div class="page-label">
+                <i class="bi bi-search"></i>
+                Kho trọ dành cho sinh viên
+            </div>
+
+            <h1>
+                Tìm căn trọ hợp ví của bạn
+            </h1>
+
+            <p>
+                Lọc theo giá thuê, quận, diện tích, tiền cọc,
+                tiện nghi và những nhu cầu thực tế của sinh viên.
+            </p>
+
+        </div>
+
+    </div>
+</header>
+
+<!-- NỘI DUNG -->
+
+<main class="search-page">
+    <div class="container">
+
+        <div class="row g-4">
+
+            <!-- BỘ LỌC -->
+
+            <aside class="col-lg-3">
+
+                <div class="filter-panel">
+
+                    <div class="filter-heading">
+
+                        <h2>
+                            <i class="bi bi-sliders2 me-1"></i>
+                            Bộ lọc
+                        </h2>
+
+                        <button class="btn-reset" id="btn-reset">
+                            Đặt lại
+                        </button>
+
+                    </div>
+
+                    <div class="filter-group">
+
+                        <label
+                            class="filter-group-title"
+                            for="filter-keyword">
+
+                            Tìm theo từ khóa
+                        </label>
+
+                        <div class="keyword-box">
+
+                            <i class="bi bi-search"></i>
+
+                            <input
+                                type="text"
+                                class="filter-control"
+                                id="filter-keyword"
+                                placeholder="Tên đường, trường học...">
+
+                        </div>
+
+                    </div>
+
+                    <div class="filter-group">
+
+                        <label
+                            class="filter-group-title"
+                            for="filter-district">
+
+                            Khu vực
+                        </label>
+
+                        <select
+                            class="filter-control"
+                            id="filter-district">
+
+                            <option value="all">Tất cả khu vực</option>
+                            <option value="binh-tan">Bình Tân</option>
+                            <option value="tan-phu">Tân Phú</option>
+                            <option value="go-vap">Gò Vấp</option>
+                            <option value="thu-duc">Thủ Đức</option>
+                            <option value="binh-thanh">Bình Thạnh</option>
+                            <option value="quan-7">Quận 7</option>
+
+                        </select>
+
+                    </div>
+
+                    <div class="filter-group">
+
+                        <label
+                            class="filter-group-title"
+                            for="filter-price">
+
+                            Giá thuê mỗi tháng
+                        </label>
+
+                        <select
+                            class="filter-control"
+                            id="filter-price">
+
+                            <option value="all">Tất cả mức giá</option>
+                            <option value="under-3">Dưới 3 triệu</option>
+                            <option value="3-5">Từ 3 đến 5 triệu</option>
+                            <option value="5-8">Từ 5 đến 8 triệu</option>
+                            <option value="over-8">Trên 8 triệu</option>
+
+                        </select>
+
+                    </div>
+
+                    <div class="filter-group">
+
+                        <label
+                            class="filter-group-title"
+                            for="filter-type">
+
+                            Loại phòng
+                        </label>
+
+                        <select
+                            class="filter-control"
+                            id="filter-type">
+
+                            <option value="all">Tất cả loại phòng</option>
+                            <option value="phong-tro">Phòng trọ</option>
+                            <option value="studio">Căn hộ Studio</option>
+                            <option value="can-ho">Căn hộ dịch vụ</option>
+                            <option value="o-ghep">Phòng ở ghép</option>
+
+                        </select>
+
+                    </div>
+
+                    <div class="filter-group">
+
+                        <label
+                            class="filter-group-title"
+                            for="filter-area">
+
+                            Diện tích
+                        </label>
+
+                        <select
+                            class="filter-control"
+                            id="filter-area">
+
+                            <option value="all">Tất cả diện tích</option>
+                            <option value="under-20">Dưới 20m²</option>
+                            <option value="20-30">Từ 20 đến 30m²</option>
+                            <option value="30-40">Từ 30 đến 40m²</option>
+                            <option value="over-40">Trên 40m²</option>
+
+                        </select>
+
+                    </div>
+
+                    <hr class="filter-divider">
+
+                    <div class="filter-group">
+
+                        <span class="filter-group-title">
+                            Phù hợp sinh viên
+                        </span>
+
+                        <div class="checkbox-list">
+
+                            <label class="filter-checkbox">
+                                <input
+                                    type="checkbox"
+                                    id="filter-near-school">
+
+                                Gần trường học
+                            </label>
+
+                            <label class="filter-checkbox">
+                                <input
+                                    type="checkbox"
+                                    id="filter-free-hours">
+
+                                Giờ giấc tự do
+                            </label>
+
+                            <label class="filter-checkbox">
+                                <input
+                                    type="checkbox"
+                                    id="filter-low-deposit">
+
+                                Cọc tối đa 1 tháng
+                            </label>
+
+                        </div>
+
+                    </div>
+
+                    <div class="filter-group">
+
+                        <span class="filter-group-title">
+                            Tiện nghi cần có
+                        </span>
+
+                        <div class="checkbox-list">
+
+                            <label class="filter-checkbox">
+                                <input
+                                    type="checkbox"
+                                    class="amenity-filter"
+                                    value="wifi">
+
+                                Có Wifi
+                            </label>
+
+                            <label class="filter-checkbox">
+                                <input
+                                    type="checkbox"
+                                    class="amenity-filter"
+                                    value="aircon">
+
+                                Có máy lạnh
+                            </label>
+
+                            <label class="filter-checkbox">
+                                <input
+                                    type="checkbox"
+                                    class="amenity-filter"
+                                    value="parking">
+
+                                Có chỗ giữ xe
+                            </label>
+
+                            <label class="filter-checkbox">
+                                <input
+                                    type="checkbox"
+                                    class="amenity-filter"
+                                    value="private-toilet">
+
+                                WC riêng
+                            </label>
+
+                            <label class="filter-checkbox">
+                                <input
+                                    type="checkbox"
+                                    class="amenity-filter"
+                                    value="furniture">
+
+                                Có nội thất
+                            </label>
+
+                        </div>
+
+                    </div>
+
+                    <button
+                        class="btn-apply-filter"
+                        id="btn-apply-filter">
+
+                        <i class="bi bi-search me-1"></i>
+                        Áp dụng bộ lọc
+                    </button>
+
+                </div>
+
+            </aside>
+
+            <!-- DANH SÁCH PHÒNG -->
+
+            <section class="col-lg-9">
+
+                <div class="result-topbar">
+
+                    <div class="result-count">
+                        <h2>Danh sách phòng trọ</h2>
+
+                        <p id="result-text">
+                            Đang tải dữ liệu phòng...
+                        </p>
+                    </div>
+
+                    <select class="sort-select" id="sort-room">
+
+                        <option value="default">
+                            Sắp xếp mặc định
+                        </option>
+
+                        <option value="price-low">
+                            Giá thấp đến cao
+                        </option>
+
+                        <option value="price-high">
+                            Giá cao đến thấp
+                        </option>
+
+                        <option value="area-high">
+                            Diện tích lớn nhất
+                        </option>
+
+                    </select>
+
+                </div>
+
+                <div
+                    class="active-filter-list"
+                    id="active-filter-list">
+
+                    <span class="filter-chip">
+                        <i class="bi bi-house-door"></i>
+                        Tất cả phòng
+                    </span>
+
+                </div>
+
+                <div class="row g-4" id="room-list">
+
+                    <div class="col-12 text-center py-5">
+                        <div class="spinner-border text-secondary mb-3" role="status"></div>
+
+                        <p class="mb-0 text-secondary">
+                            Đang tải danh sách phòng từ Firebase...
+                        </p>
+                    </div>
+
+                </div>
+
+                <!-- KHÔNG CÓ KẾT QUẢ -->
+
+                <div class="empty-result" id="empty-result">
+
+                    <div class="empty-icon">
+                        <i class="bi bi-house-x"></i>
+                    </div>
+
+                    <h3>Không tìm thấy phòng phù hợp</h3>
+
+                    <p>
+                        Thử bỏ bớt một vài điều kiện hoặc chọn mức giá khác.
+                    </p>
+
+                </div>
+
+            </section>
+
+        </div>
+
+    </div>
+</main>
+
+<footer class="footer">
+    © 2026 Trọ Đê. Tìm trọ dễ hơn, ở vui hơn.
+</footer>
+
+
+<script src="../../app-ui.js"></script>
+<script type="module" src="../userJS/auth-guard.js"></script>
+<script
+    src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js">
+</script>
+
+<script type="module" src="../userJS/scripts.js"></script>
+<script type="module" src="../userJS/rooms.js"></script>
+
+</body>
+</html>

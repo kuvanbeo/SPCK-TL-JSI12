@@ -1,0 +1,69 @@
+<!doctype html>
+<html lang="vi">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Người dùng | Trọ Đê Admin</title>
+  <link rel="stylesheet" href="../admin.css">
+</head>
+<body>
+<div class="admin-shell">
+  <aside class="sidebar">
+    <div class="brand"><div class="brand-logo">T</div><div><h2>Trọ Đê</h2><small>Admin Console</small></div></div>
+    <nav class="nav">
+      <a data-page="dashboard" href="adminPage.html"><span class="ico">⌂</span> Trang quản trị</a>
+      <a data-page="pending" href="pending.html"><span class="ico">✓</span> Duyệt bài đăng</a>
+      <a data-page="rooms" href="rooms.html"><span class="ico">▦</span> Quản lý phòng</a>
+      <a data-page="users" href="users.html"><span class="ico">♙</span> Người dùng</a>
+    </nav>
+    <div class="sidebar-bottom">
+      <div class="admin-user"><strong data-admin-name>Admin</strong><span data-admin-email></span></div>
+      <button id="btn-logout" class="logout-btn">Đăng xuất</button>
+    </div>
+  </aside>
+
+  <main class="main">
+    <header class="topbar">
+      <div style="display:flex;align-items:center;gap:12px"><button id="btn-menu" class="menu-btn">☰</button><h1>Người dùng</h1></div>
+      <span class="pill">ADMIN</span>
+    </header>
+
+    <section class="content">
+      <div class="page-head"><div>
+        <h2>Quản lý người dùng</h2>
+        <p>Admin có thể sửa tên, SĐT, avatar, khóa/mở khóa tài khoản. Email đăng nhập.</p>
+      </div></div>
+
+      <div class="toolbar"><div class="search"><span>⌕</span><input id="search" placeholder="Tìm tên, email, UID..."></div></div>
+
+      <div class="card"><div class="table-wrap"><table class="data-table">
+        <thead><tr><th>Người dùng</th><th>Email</th><th>SĐT</th><th>Trạng thái</th><th>Ngày tạo</th><th>Thao tác</th></tr></thead>
+        <tbody id="user-body"><tr><td colspan="6" class="empty">Đang tải...</td></tr></tbody>
+      </table></div></div>
+
+      <div id="user-modal" class="modal-backdrop">
+        <div class="modal">
+          <div class="modal-head"><h3>Sửa tài khoản người dùng</h3><button type="button" class="modal-close">×</button></div>
+          <form id="user-form">
+            <div class="modal-body">
+              <div class="form-grid">
+                <div class="field"><label>Họ và tên</label><input id="edit-user-name" required maxlength="80"></div>
+                <div class="field"><label>Email đăng nhập</label><input id="edit-user-email" type="email" readonly></div>
+                <div class="field"><label>Số điện thoại</label><input id="edit-user-phone" maxlength="20"></div>
+                <div class="field"><label>Trạng thái</label><select id="edit-user-status"><option value="active">Hoạt động</option><option value="blocked">Đã khóa</option></select></div>
+                <div class="field full"><label>Link avatar</label><input id="edit-user-avatar" type="url" placeholder="https://..."></div>
+              </div>
+            </div>
+            <div class="modal-foot">
+              <button type="button" class="btn btn-light modal-close-btn">Hủy</button>
+              <button type="submit" class="btn btn-primary">Lưu thay đổi</button>
+            </div>
+          </form>
+        </div>
+      </div>
+    </section>
+  </main>
+</div>
+<script type="module" src="../adminJS/users.js"></script>
+</body>
+</html>

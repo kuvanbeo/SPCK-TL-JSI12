@@ -1,0 +1,78 @@
+<!doctype html>
+<html lang="vi">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Quản lý phòng | Trọ Đê Admin</title>
+  <link rel="stylesheet" href="../admin.css">
+</head>
+<body>
+<div class="admin-shell">
+  <aside class="sidebar">
+    <div class="brand"><div class="brand-logo">T</div><div><h2>Trọ Đê</h2><small>Admin Console</small></div></div>
+    <nav class="nav">
+      <a data-page="dashboard" href="adminPage.html"><span class="ico">⌂</span> Trang quản trị</a>
+      <a data-page="pending" href="pending.html"><span class="ico">✓</span> Duyệt bài đăng</a>
+      <a data-page="rooms" href="rooms.html"><span class="ico">▦</span> Quản lý phòng</a>
+      <a data-page="users" href="users.html"><span class="ico">♙</span> Người dùng</a>
+    </nav>
+    <div class="sidebar-bottom">
+      <div class="admin-user"><strong data-admin-name>Admin</strong><span data-admin-email></span></div>
+      <button id="btn-logout" class="logout-btn">Đăng xuất</button>
+    </div>
+  </aside>
+
+  <main class="main">
+    <header class="topbar">
+      <div style="display:flex;align-items:center;gap:12px"><button id="btn-menu" class="menu-btn">☰</button><h1>Quản lý phòng</h1></div>
+      <span class="pill">ADMIN</span>
+    </header>
+
+    <section class="content">
+      <div class="page-head"><div><h2>Quản lý phòng</h2><p>Admin có thể sửa trực tiếp thông tin phòng, tình trạng cho thuê, tiện nghi và nội dung mô tả.</p></div></div>
+      <div class="toolbar">
+        <div class="search"><span>⌕</span><input id="search" placeholder="Tìm tiêu đề, địa chỉ, chủ phòng..."></div>
+        <select id="filter-status" class="control" style="max-width:190px"><option value="all">Tất cả tình trạng</option><option value="available">Đang cho thuê</option><option value="rented">Đã cho thuê</option></select>
+        <select id="filter-approval" class="control" style="max-width:190px"><option value="all">Tất cả duyệt</option><option value="approved">Đã duyệt</option><option value="pending">Chờ duyệt</option><option value="rejected">Từ chối</option></select>
+      </div>
+
+      <div class="card"><div class="table-wrap"><table class="data-table">
+        <thead><tr><th>Phòng</th><th>Giá</th><th>Tình trạng</th><th>Duyệt</th><th>Người đăng</th><th>Thao tác</th></tr></thead>
+        <tbody id="room-body"><tr><td colspan="6" class="empty">Đang tải...</td></tr></tbody>
+      </table></div></div>
+
+      <div id="room-edit-modal" class="modal-backdrop">
+        <div class="modal modal-wide">
+          <div class="modal-head"><h3>Sửa thông tin phòng</h3><button type="button" class="modal-close room-modal-close">×</button></div>
+          <form id="room-edit-form">
+            <div class="modal-body">
+              <div class="form-grid">
+                <div class="field full"><label>Document ID</label><input id="edit-room-id" readonly></div>
+                <div class="field full"><label>Tiêu đề</label><input id="edit-room-title" required></div>
+                <div class="field"><label>Loại phòng</label><select id="edit-room-type"><option value="phong-tro">Phòng trọ</option><option value="studio">Căn hộ Studio</option><option value="can-ho">Căn hộ dịch vụ</option><option value="o-ghep">Phòng ở ghép</option></select></div>
+                <div class="field"><label>Quận / khu vực</label><input id="edit-room-district"></div>
+                <div class="field full"><label>Địa chỉ</label><input id="edit-room-address" required></div>
+                <div class="field"><label>Giá / tháng</label><input id="edit-room-price" type="number" min="1" required></div>
+                <div class="field"><label>Diện tích (m²)</label><input id="edit-room-area" type="number" min="1" step="0.1" required></div>
+                <div class="field"><label>Số người tối đa</label><input id="edit-room-people" type="number" min="1"></div>
+                <div class="field"><label>Tình trạng</label><select id="edit-room-status"><option value="available">Đang cho thuê</option><option value="rented">Đã cho thuê</option></select></div>
+                <div class="field full"><label>Link ảnh</label><input id="edit-room-image" type="url" placeholder="https://..."></div>
+                <div class="field"><label>Tên người liên hệ</label><input id="edit-room-owner-name" required></div>
+                <div class="field"><label>Số điện thoại</label><input id="edit-room-phone" required></div>
+                <div class="field full"><label>Tiện nghi</label><input id="edit-room-amenities" placeholder="WiFi, Máy lạnh, Chỗ để xe..."><small class="field-note">Ngăn cách từng tiện nghi bằng dấu phẩy.</small></div>
+                <div class="field full"><label>Mô tả</label><textarea id="edit-room-description" required></textarea></div>
+              </div>
+            </div>
+            <div class="modal-foot">
+              <button type="button" class="btn btn-light room-modal-close">Hủy</button>
+              <button type="submit" class="btn btn-primary">Lưu thay đổi</button>
+            </div>
+          </form>
+        </div>
+      </div>
+    </section>
+  </main>
+</div>
+<script type="module" src="../adminJS/rooms-admin.js"></script>
+</body>
+</html>

@@ -1,0 +1,1677 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+
+    <meta
+        name="viewport"
+        content="width=device-width, initial-scale=1.0">
+
+    <title>Khu vực tìm trọ - Trọ Đê</title>
+
+    <link
+        href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css"
+        rel="stylesheet">
+
+    <link
+        href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css"
+        rel="stylesheet">
+
+    <link
+        href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700;800&display=swap"
+        rel="stylesheet">
+
+    <style>
+        :root {
+            --main-color: #14566d;
+            --main-dark-color: #0c3b4d;
+            --accent-color: #ff7849;
+            --accent-dark-color: #eb6638;
+            --background-color: #f5f7f8;
+            --white-color: #ffffff;
+            --text-color: #20262d;
+            --gray-color: #6b7280;
+            --border-color: #e3e8eb;
+        }
+
+        * {
+            box-sizing: border-box;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            margin: 0;
+            font-family: "Be Vietnam Pro", sans-serif;
+            background-color: var(--background-color);
+            color: var(--text-color);
+        }
+
+        a {
+            text-decoration: none;
+        }
+
+        button,
+        input {
+            font-family: inherit;
+        }
+
+        img {
+            display: block;
+            width: 100%;
+        }
+
+        /* NAVBAR */
+
+        .main-navbar {
+            padding: 13px 0;
+            background-color: rgba(255, 255, 255, 0.97);
+            border-bottom: 1px solid var(--border-color);
+            backdrop-filter: blur(10px);
+        }
+
+        .navbar-brand {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            color: var(--main-color);
+            font-size: 22px;
+            font-weight: 800;
+        }
+
+        .navbar-brand:hover {
+            color: var(--main-color);
+        }
+
+        .brand-icon {
+            width: 42px;
+            height: 42px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border-radius: 11px;
+            background-color: var(--main-color);
+            color: white;
+            font-size: 20px;
+            transform: rotate(-3deg);
+        }
+
+        .navbar-nav {
+            gap: 5px;
+        }
+
+        .navbar-nav .nav-link {
+            padding: 9px 13px !important;
+            border-radius: 8px;
+            color: #4b5563;
+            font-size: 13px;
+            font-weight: 600;
+            transition: 0.2s ease;
+        }
+
+        .navbar-nav .nav-link:hover,
+        .navbar-nav .nav-link.active {
+            background-color: rgba(20, 86, 109, 0.08);
+            color: var(--main-color);
+        }
+
+        .btn-post-room {
+            display: flex;
+            align-items: center;
+            gap: 7px;
+            padding: 10px 15px;
+            border-radius: 8px;
+            background-color: var(--accent-color);
+            color: white;
+            font-size: 12px;
+            font-weight: 700;
+            transition:
+                transform 0.2s ease,
+                background-color 0.2s ease;
+        }
+
+        .btn-post-room:hover {
+            background-color: var(--accent-dark-color);
+            color: white;
+            transform: translateY(-3px);
+        }
+
+        .user-button {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            padding: 5px 9px 5px 5px;
+            border: 1px solid var(--border-color);
+            border-radius: 999px;
+            background-color: white;
+            color: var(--text-color);
+            cursor: pointer;
+        }
+
+        .user-button:hover {
+            background-color: #f3f7f8;
+            border-color: rgba(20, 86, 109, 0.3);
+        }
+
+        .user-avatar-default {
+            width: 35px;
+            height: 35px;
+            display: block;
+            flex-shrink: 0;
+            border-radius: 50%;
+            background-color: #d7dbe0;
+            object-fit: cover;
+            overflow: hidden;
+        }
+
+        .user-name {
+            max-width: 110px;
+            overflow: hidden;
+            font-size: 12px;
+            font-weight: 700;
+            text-overflow: ellipsis;
+            white-space: nowrap;
+        }
+
+        .dropdown-menu {
+            min-width: 205px;
+            margin-top: 10px !important;
+            padding: 8px;
+            border: 1px solid var(--border-color);
+            border-radius: 11px;
+            box-shadow: 0 12px 28px rgba(20, 86, 109, 0.1);
+        }
+
+        .dropdown-item {
+            display: flex;
+            align-items: center;
+            gap: 9px;
+            padding: 10px;
+            border-radius: 7px;
+            color: #4b5563;
+            font-size: 12px;
+        }
+
+        .dropdown-item:hover {
+            background-color: rgba(20, 86, 109, 0.08);
+            color: var(--main-color);
+        }
+
+        .dropdown-item.logout {
+            color: #dc3545;
+        }
+
+        .dropdown-item.logout:hover {
+            background-color: #fff1f2;
+            color: #dc3545;
+        }
+
+        /* HEADER */
+
+        .page-header {
+            position: relative;
+            padding: 72px 0 105px;
+            background:
+                linear-gradient(
+                    110deg,
+                    rgba(12, 59, 77, 0.96),
+                    rgba(20, 86, 109, 0.83)
+                ),
+                url("https://images.unsplash.com/photo-1511818966892-d7d671e672a2?auto=format&fit=crop&w=1800&q=85");
+
+            background-size: cover;
+            background-position: center;
+            color: white;
+        }
+
+        .page-header-content {
+            max-width: 720px;
+        }
+
+        .page-label {
+            display: inline-flex;
+            align-items: center;
+            gap: 7px;
+            margin-bottom: 14px;
+            padding: 7px 12px;
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            border-radius: 999px;
+            background-color: rgba(255, 255, 255, 0.1);
+            font-size: 11px;
+            font-weight: 600;
+        }
+
+        .page-header h1 {
+            margin-bottom: 14px;
+            font-size: clamp(34px, 5vw, 53px);
+            line-height: 1.2;
+            font-weight: 800;
+        }
+
+        .page-header h1 span {
+            color: #ff9e7b;
+        }
+
+        .page-header p {
+            max-width: 650px;
+            margin: 0;
+            color: rgba(255, 255, 255, 0.76);
+            font-size: 14px;
+            line-height: 1.8;
+        }
+
+        /* THANH TÌM KIẾM */
+
+        .search-area-wrapper {
+            position: relative;
+            z-index: 2;
+            margin-top: -43px;
+        }
+
+        .search-area-box {
+            padding: 18px;
+            border: 1px solid var(--border-color);
+            border-radius: 13px;
+            background-color: white;
+            box-shadow: 0 13px 30px rgba(20, 86, 109, 0.09);
+        }
+
+        .search-area {
+            position: relative;
+        }
+
+        .search-area i {
+            position: absolute;
+            top: 50%;
+            left: 15px;
+            color: #9ca3af;
+            transform: translateY(-50%);
+        }
+
+        .search-area input {
+            width: 100%;
+            min-height: 48px;
+            padding: 11px 14px 11px 43px;
+            border: 1px solid var(--border-color);
+            border-radius: 9px;
+            background-color: #fbfcfc;
+            color: var(--text-color);
+            font-size: 13px;
+            outline: none;
+        }
+
+        .search-area input:focus {
+            border-color: var(--main-color);
+            background-color: white;
+            box-shadow: 0 0 0 3px rgba(20, 86, 109, 0.08);
+        }
+
+        .quick-area-list {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+            margin-top: 13px;
+        }
+
+        .quick-area {
+            padding: 7px 11px;
+            border: 1px solid var(--border-color);
+            border-radius: 999px;
+            background-color: white;
+            color: #4b5563;
+            font-size: 10px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: 0.2s ease;
+        }
+
+        .quick-area:hover {
+            border-color: var(--main-color);
+            color: var(--main-color);
+            transform: translateY(-2px);
+        }
+
+        /* DANH SÁCH KHU VỰC */
+
+        .area-section {
+            padding: 58px 0 80px;
+        }
+
+        .section-top {
+            display: flex;
+            align-items: flex-end;
+            justify-content: space-between;
+            gap: 20px;
+            margin-bottom: 30px;
+        }
+
+        .section-label {
+            display: inline-flex;
+            align-items: center;
+            gap: 7px;
+            margin-bottom: 9px;
+            color: var(--accent-color);
+            font-size: 11px;
+            font-weight: 800;
+            letter-spacing: 0.7px;
+            text-transform: uppercase;
+        }
+
+        .section-title {
+            margin-bottom: 9px;
+            font-size: clamp(27px, 4vw, 37px);
+            font-weight: 800;
+        }
+
+        .section-description {
+            max-width: 650px;
+            margin: 0;
+            color: var(--gray-color);
+            font-size: 13px;
+            line-height: 1.8;
+        }
+
+        .area-count {
+            flex-shrink: 0;
+            color: var(--gray-color);
+            font-size: 11px;
+        }
+
+        .area-card {
+            position: relative;
+            height: 310px;
+            border-radius: 13px;
+            background-color: white;
+            overflow: hidden;
+            cursor: pointer;
+            transition:
+                transform 0.25s ease,
+                box-shadow 0.25s ease;
+        }
+
+        .area-card:hover {
+            transform: translateY(-6px);
+            box-shadow: 0 14px 30px rgba(20, 86, 109, 0.13);
+        }
+
+        .area-image {
+            position: absolute;
+            inset: 0;
+        }
+
+        .area-image img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.4s ease;
+        }
+
+        .area-card:hover .area-image img {
+            transform: scale(1.07);
+        }
+
+        .area-overlay {
+            position: absolute;
+            inset: 0;
+            background:
+                linear-gradient(
+                    to top,
+                    rgba(7, 35, 46, 0.93) 0%,
+                    rgba(7, 35, 46, 0.28) 60%,
+                    rgba(7, 35, 46, 0.05) 100%
+                );
+        }
+
+        .area-content {
+            position: absolute;
+            right: 20px;
+            bottom: 19px;
+            left: 20px;
+            z-index: 2;
+            color: white;
+        }
+
+        .area-top-info {
+            display: flex;
+            align-items: flex-end;
+            justify-content: space-between;
+            gap: 15px;
+        }
+
+        .area-content h2 {
+            margin-bottom: 5px;
+            font-size: 22px;
+            font-weight: 800;
+        }
+
+        .area-content p {
+            margin: 0;
+            color: rgba(255, 255, 255, 0.72);
+            font-size: 10px;
+        }
+
+        .area-arrow {
+            width: 39px;
+            height: 39px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            flex-shrink: 0;
+            border-radius: 50%;
+            background-color: rgba(255, 255, 255, 0.15);
+            color: white;
+            transition: 0.2s ease;
+        }
+
+        .area-card:hover .area-arrow {
+            background-color: var(--accent-color);
+            transform: translateX(3px);
+        }
+
+        .area-information {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+            margin-top: 13px;
+        }
+
+        .area-info-item {
+            display: inline-flex;
+            align-items: center;
+            gap: 5px;
+            padding: 6px 8px;
+            border-radius: 6px;
+            background-color: rgba(255, 255, 255, 0.12);
+            color: rgba(255, 255, 255, 0.85);
+            font-size: 8px;
+        }
+
+        /* KHÔNG CÓ KẾT QUẢ */
+
+        .empty-result {
+            display: none;
+            padding: 70px 20px;
+            border: 1px dashed #cdd6da;
+            border-radius: 13px;
+            background-color: white;
+            text-align: center;
+        }
+
+        .empty-icon {
+            width: 68px;
+            height: 68px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto 17px;
+            border-radius: 50%;
+            background-color: rgba(20, 86, 109, 0.08);
+            color: var(--main-color);
+            font-size: 27px;
+        }
+
+        .empty-result h3 {
+            margin-bottom: 8px;
+            font-size: 18px;
+            font-weight: 800;
+        }
+
+        .empty-result p {
+            margin: 0;
+            color: var(--gray-color);
+            font-size: 11px;
+        }
+
+        /* GỢI Ý */
+
+        .suggestion-box {
+            margin-top: 55px;
+            padding: 35px;
+            border-radius: 15px;
+            background-color: var(--main-color);
+            color: white;
+        }
+
+        .suggestion-box h2 {
+            margin-bottom: 10px;
+            font-size: 25px;
+            font-weight: 800;
+        }
+
+        .suggestion-box p {
+            max-width: 630px;
+            margin-bottom: 20px;
+            color: rgba(255, 255, 255, 0.7);
+            font-size: 12px;
+            line-height: 1.8;
+        }
+
+        .btn-view-all {
+            display: inline-flex;
+            align-items: center;
+            gap: 7px;
+            padding: 11px 17px;
+            border-radius: 8px;
+            background-color: var(--accent-color);
+            color: white;
+            font-size: 11px;
+            font-weight: 700;
+            transition:
+                transform 0.2s ease,
+                background-color 0.2s ease;
+        }
+
+        .btn-view-all:hover {
+            background-color: var(--accent-dark-color);
+            color: white;
+            transform: translateY(-3px);
+        }
+
+        /* FOOTER */
+
+        .footer {
+            padding: 28px 0;
+            background-color: var(--main-dark-color);
+            color: rgba(255, 255, 255, 0.55);
+            font-size: 10px;
+            text-align: center;
+        }
+
+        /* RESPONSIVE */
+
+        @media (max-width: 991px) {
+            .navbar-collapse {
+                margin-top: 14px;
+                padding: 15px;
+                border: 1px solid var(--border-color);
+                border-radius: 11px;
+                background-color: white;
+            }
+
+            .navbar-user-area {
+                margin-top: 13px;
+            }
+        }
+
+        @media (max-width: 767px) {
+            .page-header {
+                padding: 55px 0 90px;
+            }
+
+            .section-top {
+                align-items: flex-start;
+                flex-direction: column;
+            }
+
+            .area-card {
+                height: 285px;
+            }
+
+            .suggestion-box {
+                padding: 27px 22px;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .user-name {
+                display: none;
+            }
+
+            .page-header h1 {
+                font-size: 33px;
+            }
+
+            .area-card {
+                height: 265px;
+            }
+
+            .quick-area-list {
+                flex-wrap: nowrap;
+                padding-bottom: 5px;
+                overflow-x: auto;
+            }
+
+            .quick-area {
+                flex-shrink: 0;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+<!-- NAVBAR -->
+
+<nav class="navbar navbar-expand-lg main-navbar sticky-top">
+    <div class="container">
+
+        <a class="navbar-brand" href="homeMain.html">
+
+            <span class="brand-icon">
+                <i class="bi bi-house-heart-fill"></i>
+            </span>
+
+            Trọ Đê
+        </a>
+
+        <button
+            class="navbar-toggler"
+            type="button"
+            data-bs-toggle="collapse"
+            data-bs-target="#main-menu">
+
+            <span class="navbar-toggler-icon"></span>
+        </button>
+
+        <div class="collapse navbar-collapse" id="main-menu">
+
+            <ul class="navbar-nav mx-auto">
+
+                <li class="nav-item">
+                    <a class="nav-link" href="homeMain.html">
+                        Trang chủ
+                    </a>
+                </li>
+
+                <li class="nav-item">
+                    <a class="nav-link" href="findRoom.html">
+                        Tìm trọ
+                    </a>
+                </li>
+
+                <li class="nav-item">
+                    <a class="nav-link active" href="areas.html">
+                        Khu vực
+                    </a>
+                </li>
+
+                <li class="nav-item">
+                    <a class="nav-link" href="guide.html">
+                        Cách sử dụng
+                    </a>
+                </li>
+
+            </ul>
+
+            <div class="navbar-user-area d-flex align-items-center gap-2">
+
+                <a href="post-room.html" class="btn-post-room">
+                    <i class="bi bi-plus-circle"></i>
+                    Đăng tin
+                </a>
+
+                <div class="dropdown">
+
+                    <button
+                        class="user-button dropdown-toggle"
+                        type="button"
+                        data-bs-toggle="dropdown">
+
+                        <img
+                            id="user-avatar"
+                            class="user-avatar-default"
+                            src="https://cdn.jsdelivr.net/gh/alohe/avatars/png/vibrent_1.png"
+                            alt="Ảnh đại diện">
+
+                        <span class="user-name" id="user-name">
+                            Người dùng
+                        </span>
+
+                    </button>
+
+                    <ul class="dropdown-menu dropdown-menu-end">
+
+                        <li>
+                            <a class="dropdown-item" href="profile.html">
+                                <i class="bi bi-person"></i>
+                                Trang cá nhân
+                            </a>
+                        </li>
+
+                        <li>
+                            <a class="dropdown-item" href="favorite.html">
+                                <i class="bi bi-heart"></i>
+                                Phòng đã lưu
+                            </a>
+                        </li>
+
+                        <li>
+                            <a class="dropdown-item" href="my-posts.html">
+                                <i class="bi bi-card-list"></i>
+                                Tin đã đăng
+                            </a>
+                        </li>
+
+                        <li>
+                            <a class="dropdown-item" href="settings.html">
+                                <i class="bi bi-gear"></i>
+                                Cài đặt
+                            </a>
+                        </li>
+
+                        <li>
+                            <hr class="dropdown-divider">
+                        </li>
+
+                        <li>
+                            <a class="dropdown-item logout" id="btn-logout" href="../../login.html">
+                                <i class="bi bi-box-arrow-right"></i>
+                                Đăng xuất
+                            </a>
+                        </li>
+
+                    </ul>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </div>
+</nav>
+<!-- HEADER -->
+
+<header class="page-header">
+    <div class="container">
+
+        <div class="page-header-content">
+
+            <div class="page-label">
+                <i class="bi bi-geo-alt-fill"></i>
+                Chọn đúng nơi, tìm đúng trọ
+            </div>
+
+            <h1>
+                Bạn muốn tìm trọ ở
+                <span>khu vực nào?</span>
+            </h1>
+
+            <p>
+                Chọn quận phù hợp với trường học, nơi làm việc
+                và ngân sách của bạn. Bấm vào khu vực để xem toàn bộ
+                phòng trọ đang có.
+            </p>
+
+        </div>
+
+    </div>
+</header>
+
+<!-- TÌM KHU VỰC -->
+
+<section class="search-area-wrapper">
+    <div class="container">
+
+        <div class="search-area-box">
+
+            <div class="search-area">
+
+                <i class="bi bi-search"></i>
+
+                <input
+                    type="text"
+                    id="search-area"
+                    placeholder="Nhập tên khu vực, ví dụ: Bình Tân, Thủ Đức...">
+
+            </div>
+
+            <div class="quick-area-list">
+
+                <button class="quick-area" data-keyword="bình tân">
+                    Bình Tân
+                </button>
+
+                <button class="quick-area" data-keyword="tân phú">
+                    Tân Phú
+                </button>
+
+                <button class="quick-area" data-keyword="thủ đức">
+                    Thủ Đức
+                </button>
+
+                <button class="quick-area" data-keyword="gò vấp">
+                    Gò Vấp
+                </button>
+
+                <button class="quick-area" data-keyword="bình thạnh">
+                    Bình Thạnh
+                </button>
+
+                <button class="quick-area" data-keyword="quận 7">
+                    Quận 7
+                </button>
+
+            </div>
+
+        </div>
+
+    </div>
+</section>
+
+<!-- DANH SÁCH KHU VỰC -->
+
+<main class="area-section">
+    <div class="container">
+
+        <div class="section-top">
+
+            <div>
+
+                <span class="section-label">
+                    <i class="bi bi-map-fill"></i>
+                    Khu vực đang hỗ trợ
+                </span>
+
+                <h2 class="section-title">
+                    Khu vực có nhiều phòng trọ
+                </h2>
+
+                <p class="section-description">
+                    Mỗi khu vực hiển thị số lượng phòng tham khảo,
+                    mức giá phổ biến và đặc điểm nổi bật.
+                </p>
+
+            </div>
+
+            <span class="area-count" id="area-count">
+                Đang hiển thị 12 khu vực
+            </span>
+
+        </div>
+
+        <div class="row g-4" id="area-list">
+
+            <!-- BÌNH TÂN -->
+
+            <div
+                class="col-lg-4 col-md-6 area-item"
+                data-name="bình tân binh tan">
+
+                <a
+                    href="findRoom.html?district=binh-tan"
+                    class="area-card d-block">
+
+                    <div class="area-image">
+
+                        <img
+                            src="https://images.unsplash.com/photo-1524758631624-e2822e304c36?auto=format&fit=crop&w=900&q=80"
+                            alt="Khu vực Bình Tân">
+
+                    </div>
+
+                    <div class="area-overlay"></div>
+
+                    <div class="area-content">
+
+                        <div class="area-top-info">
+
+                            <div>
+                                <h2>Bình Tân</h2>
+                                <p>215 phòng đang cho thuê</p>
+                            </div>
+
+                            <span class="area-arrow">
+                                <i class="bi bi-arrow-right"></i>
+                            </span>
+
+                        </div>
+
+                        <div class="area-information">
+
+                            <span class="area-info-item">
+                                <i class="bi bi-cash"></i>
+                                Từ 2 triệu
+                            </span>
+
+                            <span class="area-info-item">
+                                <i class="bi bi-building"></i>
+                                Nhiều phòng giá mềm
+                            </span>
+
+                        </div>
+
+                    </div>
+
+                </a>
+
+            </div>
+
+            <!-- TÂN PHÚ -->
+
+            <div
+                class="col-lg-4 col-md-6 area-item"
+                data-name="tân phú tan phu">
+
+                <a
+                    href="findRoom.html?district=tan-phu"
+                    class="area-card d-block">
+
+                    <div class="area-image">
+
+                        <img
+                            src="https://images.unsplash.com/photo-1497366754035-f200968a6e72?auto=format&fit=crop&w=900&q=80"
+                            alt="Khu vực Tân Phú">
+
+                    </div>
+
+                    <div class="area-overlay"></div>
+
+                    <div class="area-content">
+
+                        <div class="area-top-info">
+
+                            <div>
+                                <h2>Tân Phú</h2>
+                                <p>186 phòng đang cho thuê</p>
+                            </div>
+
+                            <span class="area-arrow">
+                                <i class="bi bi-arrow-right"></i>
+                            </span>
+
+                        </div>
+
+                        <div class="area-information">
+
+                            <span class="area-info-item">
+                                <i class="bi bi-cash"></i>
+                                Từ 2,5 triệu
+                            </span>
+
+                            <span class="area-info-item">
+                                <i class="bi bi-shop"></i>
+                                Gần AEON Mall
+                            </span>
+
+                        </div>
+
+                    </div>
+
+                </a>
+
+            </div>
+
+            <!-- THỦ ĐỨC -->
+
+            <div
+                class="col-lg-4 col-md-6 area-item"
+                data-name="thủ đức thu duc">
+
+                <a
+                    href="findRoom.html?district=thu-duc"
+                    class="area-card d-block">
+
+                    <div class="area-image">
+
+                        <img
+                            src="https://images.unsplash.com/photo-1497366811353-6870744d04b2?auto=format&fit=crop&w=900&q=80"
+                            alt="Khu vực Thủ Đức">
+
+                    </div>
+
+                    <div class="area-overlay"></div>
+
+                    <div class="area-content">
+
+                        <div class="area-top-info">
+
+                            <div>
+                                <h2>Thủ Đức</h2>
+                                <p>302 phòng đang cho thuê</p>
+                            </div>
+
+                            <span class="area-arrow">
+                                <i class="bi bi-arrow-right"></i>
+                            </span>
+
+                        </div>
+
+                        <div class="area-information">
+
+                            <span class="area-info-item">
+                                <i class="bi bi-mortarboard"></i>
+                                Gần nhiều trường
+                            </span>
+
+                            <span class="area-info-item">
+                                <i class="bi bi-cash"></i>
+                                Từ 2 triệu
+                            </span>
+
+                        </div>
+
+                    </div>
+
+                </a>
+
+            </div>
+
+            <!-- GÒ VẤP -->
+
+            <div
+                class="col-lg-4 col-md-6 area-item"
+                data-name="gò vấp go vap">
+
+                <a
+                    href="findRoom.html?district=go-vap"
+                    class="area-card d-block">
+
+                    <div class="area-image">
+
+                        <img
+                            src="https://images.unsplash.com/photo-1486406146926-c627a92ad1ab?auto=format&fit=crop&w=900&q=80"
+                            alt="Khu vực Gò Vấp">
+
+                    </div>
+
+                    <div class="area-overlay"></div>
+
+                    <div class="area-content">
+
+                        <div class="area-top-info">
+
+                            <div>
+                                <h2>Gò Vấp</h2>
+                                <p>247 phòng đang cho thuê</p>
+                            </div>
+
+                            <span class="area-arrow">
+                                <i class="bi bi-arrow-right"></i>
+                            </span>
+
+                        </div>
+
+                        <div class="area-information">
+
+                            <span class="area-info-item">
+                                <i class="bi bi-bus-front"></i>
+                                Giao thông tiện
+                            </span>
+
+                            <span class="area-info-item">
+                                <i class="bi bi-cash"></i>
+                                Từ 2,8 triệu
+                            </span>
+
+                        </div>
+
+                    </div>
+
+                </a>
+
+            </div>
+
+            <!-- BÌNH THẠNH -->
+
+            <div
+                class="col-lg-4 col-md-6 area-item"
+                data-name="bình thạnh binh thanh">
+
+                <a
+                    href="findRoom.html?district=binh-thanh"
+                    class="area-card d-block">
+
+                    <div class="area-image">
+
+                        <img
+                            src="https://images.unsplash.com/photo-1480714378408-67cf0d13bc1b?auto=format&fit=crop&w=900&q=80"
+                            alt="Khu vực Bình Thạnh">
+
+                    </div>
+
+                    <div class="area-overlay"></div>
+
+                    <div class="area-content">
+
+                        <div class="area-top-info">
+
+                            <div>
+                                <h2>Bình Thạnh</h2>
+                                <p>198 phòng đang cho thuê</p>
+                            </div>
+
+                            <span class="area-arrow">
+                                <i class="bi bi-arrow-right"></i>
+                            </span>
+
+                        </div>
+
+                        <div class="area-information">
+
+                            <span class="area-info-item">
+                                <i class="bi bi-buildings"></i>
+                                Gần trung tâm
+                            </span>
+
+                            <span class="area-info-item">
+                                <i class="bi bi-cash"></i>
+                                Từ 3,5 triệu
+                            </span>
+
+                        </div>
+
+                    </div>
+
+                </a>
+
+            </div>
+
+            <!-- QUẬN 7 -->
+
+            <div
+                class="col-lg-4 col-md-6 area-item"
+                data-name="quận 7 quan 7">
+
+                <a
+                    href="findRoom.html?district=quan-7"
+                    class="area-card d-block">
+
+                    <div class="area-image">
+
+                        <img
+                            src="https://images.unsplash.com/photo-1449824913935-59a10b8d2000?auto=format&fit=crop&w=900&q=80"
+                            alt="Khu vực Quận 7">
+
+                    </div>
+
+                    <div class="area-overlay"></div>
+
+                    <div class="area-content">
+
+                        <div class="area-top-info">
+
+                            <div>
+                                <h2>Quận 7</h2>
+                                <p>164 phòng đang cho thuê</p>
+                            </div>
+
+                            <span class="area-arrow">
+                                <i class="bi bi-arrow-right"></i>
+                            </span>
+
+                        </div>
+
+                        <div class="area-information">
+
+                            <span class="area-info-item">
+                                <i class="bi bi-mortarboard"></i>
+                                Gần Tôn Đức Thắng
+                            </span>
+
+                            <span class="area-info-item">
+                                <i class="bi bi-cash"></i>
+                                Từ 2,5 triệu
+                            </span>
+
+                        </div>
+
+                    </div>
+
+                </a>
+
+            </div>
+
+            <!-- QUẬN 10 -->
+
+            <div
+                class="col-lg-4 col-md-6 area-item"
+                data-name="quận 10 quan 10">
+
+                <a
+                    href="findRoom.html?district=quan-10"
+                    class="area-card d-block">
+
+                    <div class="area-image">
+
+                        <img
+                            src="https://images.unsplash.com/photo-1477959858617-67f85cf4f1df?auto=format&fit=crop&w=900&q=80"
+                            alt="Khu vực Quận 10">
+
+                    </div>
+
+                    <div class="area-overlay"></div>
+
+                    <div class="area-content">
+
+                        <div class="area-top-info">
+
+                            <div>
+                                <h2>Quận 10</h2>
+                                <p>121 phòng đang cho thuê</p>
+                            </div>
+
+                            <span class="area-arrow">
+                                <i class="bi bi-arrow-right"></i>
+                            </span>
+
+                        </div>
+
+                        <div class="area-information">
+
+                            <span class="area-info-item">
+                                <i class="bi bi-geo"></i>
+                                Vị trí trung tâm
+                            </span>
+
+                            <span class="area-info-item">
+                                <i class="bi bi-cash"></i>
+                                Từ 3,8 triệu
+                            </span>
+
+                        </div>
+
+                    </div>
+
+                </a>
+
+            </div>
+
+            <!-- QUẬN 3 -->
+
+            <div
+                class="col-lg-4 col-md-6 area-item"
+                data-name="quận 3 quan 3">
+
+                <a
+                    href="findRoom.html?district=quan-3"
+                    class="area-card d-block">
+
+                    <div class="area-image">
+
+                        <img
+                            src="https://images.unsplash.com/photo-1449157291145-7efd050a4d0e?auto=format&fit=crop&w=900&q=80"
+                            alt="Khu vực Quận 3">
+
+                    </div>
+
+                    <div class="area-overlay"></div>
+
+                    <div class="area-content">
+
+                        <div class="area-top-info">
+
+                            <div>
+                                <h2>Quận 3</h2>
+                                <p>93 phòng đang cho thuê</p>
+                            </div>
+
+                            <span class="area-arrow">
+                                <i class="bi bi-arrow-right"></i>
+                            </span>
+
+                        </div>
+
+                        <div class="area-information">
+
+                            <span class="area-info-item">
+                                <i class="bi bi-buildings"></i>
+                                Gần trung tâm
+                            </span>
+
+                            <span class="area-info-item">
+                                <i class="bi bi-cash"></i>
+                                Từ 4 triệu
+                            </span>
+
+                        </div>
+
+                    </div>
+
+                </a>
+
+            </div>
+
+            <!-- QUẬN 12 -->
+
+            <div
+                class="col-lg-4 col-md-6 area-item"
+                data-name="quận 12 quan 12">
+
+                <a
+                    href="findRoom.html?district=quan-12"
+                    class="area-card d-block">
+
+                    <div class="area-image">
+
+                        <img
+                            src="https://images.unsplash.com/photo-1502672260266-1c1ef2d93688?auto=format&fit=crop&w=900&q=80"
+                            alt="Khu vực Quận 12">
+
+                    </div>
+
+                    <div class="area-overlay"></div>
+
+                    <div class="area-content">
+
+                        <div class="area-top-info">
+
+                            <div>
+                                <h2>Quận 12</h2>
+                                <p>176 phòng đang cho thuê</p>
+                            </div>
+
+                            <span class="area-arrow">
+                                <i class="bi bi-arrow-right"></i>
+                            </span>
+
+                        </div>
+
+                        <div class="area-information">
+
+                            <span class="area-info-item">
+                                <i class="bi bi-wallet2"></i>
+                                Giá thuê dễ chịu
+                            </span>
+
+                            <span class="area-info-item">
+                                <i class="bi bi-cash"></i>
+                                Từ 1,8 triệu
+                            </span>
+
+                        </div>
+
+                    </div>
+
+                </a>
+
+            </div>
+
+            <!-- TÂN BÌNH -->
+
+            <div
+                class="col-lg-4 col-md-6 area-item"
+                data-name="tân bình tan binh">
+
+                <a
+                    href="findRoom.html?district=tan-binh"
+                    class="area-card d-block">
+
+                    <div class="area-image">
+
+                        <img
+                            src="https://images.unsplash.com/photo-1494526585095-c41746248156?auto=format&fit=crop&w=900&q=80"
+                            alt="Khu vực Tân Bình">
+
+                    </div>
+
+                    <div class="area-overlay"></div>
+
+                    <div class="area-content">
+
+                        <div class="area-top-info">
+
+                            <div>
+                                <h2>Tân Bình</h2>
+                                <p>152 phòng đang cho thuê</p>
+                            </div>
+
+                            <span class="area-arrow">
+                                <i class="bi bi-arrow-right"></i>
+                            </span>
+
+                        </div>
+
+                        <div class="area-information">
+
+                            <span class="area-info-item">
+                                <i class="bi bi-airplane"></i>
+                                Gần sân bay
+                            </span>
+
+                            <span class="area-info-item">
+                                <i class="bi bi-cash"></i>
+                                Từ 3 triệu
+                            </span>
+
+                        </div>
+
+                    </div>
+
+                </a>
+
+            </div>
+
+            <!-- PHÚ NHUẬN -->
+
+            <div
+                class="col-lg-4 col-md-6 area-item"
+                data-name="phú nhuận phu nhuan">
+
+                <a
+                    href="findRoom.html?district=phu-nhuan"
+                    class="area-card d-block">
+
+                    <div class="area-image">
+
+                        <img
+                            src="https://images.unsplash.com/photo-1496568816309-51d7c20e3b21?auto=format&fit=crop&w=900&q=80"
+                            alt="Khu vực Phú Nhuận">
+
+                    </div>
+
+                    <div class="area-overlay"></div>
+
+                    <div class="area-content">
+
+                        <div class="area-top-info">
+
+                            <div>
+                                <h2>Phú Nhuận</h2>
+                                <p>105 phòng đang cho thuê</p>
+                            </div>
+
+                            <span class="area-arrow">
+                                <i class="bi bi-arrow-right"></i>
+                            </span>
+
+                        </div>
+
+                        <div class="area-information">
+
+                            <span class="area-info-item">
+                                <i class="bi bi-geo-alt"></i>
+                                Đi lại thuận tiện
+                            </span>
+
+                            <span class="area-info-item">
+                                <i class="bi bi-cash"></i>
+                                Từ 3,5 triệu
+                            </span>
+
+                        </div>
+
+                    </div>
+
+                </a>
+
+            </div>
+
+            <!-- BÌNH CHÁNH -->
+
+            <div
+                class="col-lg-4 col-md-6 area-item"
+                data-name="bình chánh binh chanh">
+
+                <a
+                    href="findRoom.html?district=binh-chanh"
+                    class="area-card d-block">
+
+                    <div class="area-image">
+
+                        <img
+                            src="https://images.unsplash.com/photo-1484154218962-a197022b5858?auto=format&fit=crop&w=900&q=80"
+                            alt="Khu vực Bình Chánh">
+
+                    </div>
+
+                    <div class="area-overlay"></div>
+
+                    <div class="area-content">
+
+                        <div class="area-top-info">
+
+                            <div>
+                                <h2>Bình Chánh</h2>
+                                <p>139 phòng đang cho thuê</p>
+                            </div>
+
+                            <span class="area-arrow">
+                                <i class="bi bi-arrow-right"></i>
+                            </span>
+
+                        </div>
+
+                        <div class="area-information">
+
+                            <span class="area-info-item">
+                                <i class="bi bi-house"></i>
+                                Phòng rộng hơn
+                            </span>
+
+                            <span class="area-info-item">
+                                <i class="bi bi-cash"></i>
+                                Từ 1,8 triệu
+                            </span>
+
+                        </div>
+
+                    </div>
+
+                </a>
+
+            </div>
+
+        </div>
+
+        <!-- KHÔNG TÌM THẤY -->
+
+        <div class="empty-result" id="empty-result">
+
+            <div class="empty-icon">
+                <i class="bi bi-geo-alt"></i>
+            </div>
+
+            <h3>Không tìm thấy khu vực</h3>
+
+            <p>
+                Thử nhập tên quận khác hoặc kiểm tra lại chính tả.
+            </p>
+
+        </div>
+
+        <!-- GỢI Ý -->
+
+        <div class="suggestion-box">
+
+            <h2>
+                Chưa biết nên thuê ở đâu?
+            </h2>
+
+            <p>
+                Bạn có thể xem toàn bộ phòng rồi lọc theo giá,
+                trường học, diện tích, tiền cọc và tiện nghi.
+            </p>
+
+            <a href="findRoom.html" class="btn-view-all">
+
+                <i class="bi bi-search"></i>
+                Xem toàn bộ phòng trọ
+
+            </a>
+
+        </div>
+
+    </div>
+</main>
+
+<footer class="footer">
+    © 2026 Trọ Đê. Tìm trọ dễ hơn, ở vui hơn.
+</footer>
+
+
+<script src="../../app-ui.js"></script>
+<script type="module" src="../userJS/auth-guard.js"></script>
+<script
+    src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js">
+</script>
+<script type="module" src="../userJS/scripts.js"></script>
+<script>
+    const searchArea =
+        document.getElementById("search-area");
+
+    const areaItems =
+        document.querySelectorAll(".area-item");
+
+    const quickAreaButtons =
+        document.querySelectorAll(".quick-area");
+
+    const areaCount =
+        document.getElementById("area-count");
+
+    const areaList =
+        document.getElementById("area-list");
+
+    const emptyResult =
+        document.getElementById("empty-result");
+
+    function removeVietnameseText(text) {
+        return text
+            .normalize("NFD")
+            .replace(/[\u0300-\u036f]/g, "")
+            .replace(/đ/g, "d")
+            .replace(/Đ/g, "D")
+            .toLowerCase();
+    }
+
+    function filterAreas() {
+        const keyword =
+            removeVietnameseText(searchArea.value.trim());
+
+        let visibleCount = 0;
+
+        areaItems.forEach(function (area) {
+            const areaName =
+                removeVietnameseText(area.dataset.name);
+
+            if (
+                keyword === "" ||
+                areaName.includes(keyword)
+            ) {
+                area.style.display = "block";
+                visibleCount++;
+            } else {
+                area.style.display = "none";
+            }
+        });
+
+        areaCount.innerText =
+            "Đang hiển thị " + visibleCount + " khu vực";
+
+        if (visibleCount === 0) {
+            areaList.style.display = "none";
+            emptyResult.style.display = "block";
+        } else {
+            areaList.style.display = "flex";
+            emptyResult.style.display = "none";
+        }
+    }
+
+    searchArea.addEventListener("input", function () {
+        filterAreas();
+    });
+
+    quickAreaButtons.forEach(function (button) {
+        button.addEventListener("click", function () {
+            searchArea.value = button.dataset.keyword;
+
+            filterAreas();
+        });
+    });
+</script>
+
+</body>
+</html>
+
