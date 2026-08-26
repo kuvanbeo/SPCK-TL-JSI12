@@ -250,7 +250,13 @@
         }
 
 
-        /* ==================== TIÊU ĐỀ TRANG ==================== */
+        /* tiêu đề trang */
+
+
+
+
+
+
 
         .settings-header {
             padding:
@@ -307,7 +313,12 @@
         }
 
 
-        /* ==================== NỘI DUNG CÀI ĐẶT ==================== */
+        /* nội dung cài đặt ở đây */
+
+
+
+
+
 
         .settings-main {
             padding-bottom: 75px;
@@ -501,7 +512,11 @@
         }
 
 
-        /* ==================== CHÂN TRANG ==================== */
+        /* chân trang ở đây */
+
+
+
+
 
         .footer {
             padding: 28px 0;
@@ -519,7 +534,10 @@
 
 
 
-        /* ==================== ĐĂNG XUẤT VÀ XÓA TÀI KHOẢN ==================== */
+        /* đăng xuất và xóa tài khoản */
+
+
+
 
         .account-action-box {
             display: flex;
@@ -598,7 +616,14 @@
             color: white;
         }
 
-        /* ==================== RESPONSIVE ==================== */
+        /* phần co giãn theo màn hình */
+
+
+
+
+
+
+
 
         @media (max-width: 576px) {
 
@@ -867,7 +892,15 @@
                     <section class="settings-card">
 
 
-                        <!-- ==================== THÔNG TIN TÀI KHOẢN ==================== -->
+                        <!-- thông tin tài khoản -->
+
+
+
+
+
+
+
+
 
                         <div class="account-box">
 
@@ -902,7 +935,13 @@
                         </div>
 
 
-                        <!-- ==================== ĐỔI MẬT KHẨU ==================== -->
+                        <!-- đổi mật khẩu -->
+
+
+
+
+
+
 
                         <h2 class="section-title">
                             Bảo mật tài khoản
@@ -956,7 +995,13 @@
                         </div>
 
 
-                        <!-- ==================== ĐĂNG XUẤT ==================== -->
+                        <!-- đăng xuất -->
+
+
+
+
+
+
 
                         <div class="account-action-box">
 
@@ -986,7 +1031,15 @@
                         </div>
 
 
-                        <!-- ==================== XÓA TÀI KHOẢN ==================== -->
+                        <!-- xóa tài khoản -->
+
+
+
+
+
+
+
+
 
                         <div class="account-action-box danger">
 
@@ -1065,7 +1118,11 @@
 
     <script type="module">
 
-        // ==================== IMPORT FIREBASE ====================
+        // lấy firebase vào ở đây
+
+
+
+
 
         import {
             auth,
@@ -1085,13 +1142,27 @@
         } from "https://www.gstatic.com/firebasejs/12.15.0/firebase-firestore.js";
 
 
-        // ==================== GIÁ TRỊ MẶC ĐỊNH ====================
+        // giá trị mặc định
+
+
+
+
+
+
+
+
 
         const DEFAULT_AVATAR =
             "https://cdn.jsdelivr.net/gh/alohe/avatars/png/vibrent_1.png";
 
 
-        // ==================== LẤY PHẦN TỬ HTML ====================
+        // phần lấy mấy ô bên html
+
+
+
+
+
+
 
         const userAvatar =
             document.getElementById("user-avatar");
@@ -1115,7 +1186,13 @@
             document.getElementById("btn-logout-setting");
 
 
-        // ==================== HIỂN THỊ THÔNG TIN ====================
+        // phần hiển thị thông tin
+
+
+
+
+
+
 
         function showUserInformation(
             user,
@@ -1151,7 +1228,15 @@
         }
 
 
-        // ==================== TẢI DỮ LIỆU TỪ FIRESTORE ====================
+        // tải dữ liệu từ firestore ở đây
+
+
+
+
+
+
+
+
 
         async function loadUserInformation(user) {
 
@@ -1186,7 +1271,14 @@
         }
 
 
-        // ==================== XỬ LÝ ẢNH LỖI ====================
+        // phần xử lý ảnh lỗi
+
+
+
+
+
+
+
 
         userAvatar.addEventListener(
             "error",
@@ -1210,7 +1302,15 @@
         );
 
 
-        // ==================== ĐĂNG XUẤT ====================
+        // đăng xuất
+
+
+
+
+
+
+
+
 
         async function logoutAccount() {
 
@@ -1265,7 +1365,11 @@
         );
 
 
-        // ==================== KIỂM TRA ĐĂNG NHẬP ====================
+        // coi đã đăng nhập chưa
+
+
+
+
 
         onAuthStateChanged(
             auth,

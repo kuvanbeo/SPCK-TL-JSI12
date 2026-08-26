@@ -72,7 +72,7 @@ async function findAdminByUsername(username) {
 }
 
 async function tryAdminLogin(username, password) {
-  // Admin đăng nhập bằng username trong collection okay.
+  // admin đăng nhập bằng username, dữ liệu nằm bên okay
   if (isValidEmail(username)) return false;
 
   const admin = await findAdminByUsername(username);
@@ -93,10 +93,10 @@ async function tryAdminLogin(username, password) {
 
   if (auth.currentUser) await signOut(auth);
 
-  // Tài khoản admin@gmail.com PHẢI được tạo sẵn trong Firebase Authentication.
+  // cái mail admin này phải có sẵn bên Authentication nha
   const credential = await signInWithEmailAndPassword(auth, adminEmail, password);
 
-  // Cách cũ/đúng theo project: UID Firebase Auth == Document ID của okay/{UID}.
+  // uid bên auth với id của admin phải trùng nhau thì mới cho vô
   if (credential.user.uid !== admin.id) {
     await signOut(auth);
     const error = new Error("UID Firebase Authentication không trùng Document ID trong collection okay.");
@@ -144,7 +144,7 @@ async function loginNormalUser(email, password) {
   const credential = await signInWithEmailAndPassword(auth, email, password);
   const profile = await getDoc(doc(db, "users", credential.user.uid));
 
-  // Admin xóa document users/{uid} thì user không được dùng website nữa.
+  // admin xóa user bên firestore thì tài khoản đó khỏi vào web nữa
   if (!profile.exists()) {
     await signOut(auth);
     const error = new Error("Tài khoản đã bị Admin xóa.");
@@ -195,7 +195,7 @@ btnLogin?.addEventListener("click", handleLogin);
   });
 });
 
-// Nút hiện/ẩn mật khẩu: giữ logic cũ nhưng đổi icon theo trạng thái.
+// nút con mắt, bấm vô thì đổi qua lại thôi
 function setupPasswordToggles() {
   const eyeIcon = `
     <svg viewBox="0 0 24 24" fill="none" aria-hidden="true">

@@ -39,7 +39,14 @@
 
     <style>
 
-        /* ==================== MÀU SẮC CHUNG ==================== */
+        /* mấy màu dùng chung */
+
+
+
+
+
+
+
 
         :root {
             --main-color: #14566d;
@@ -54,7 +61,10 @@
         }
 
 
-        /* ==================== CÀI ĐẶT CHUNG ==================== */
+        /* phần css chung */
+
+
+
 
         * {
             box-sizing: border-box;
@@ -88,7 +98,12 @@
         }
 
 
-        /* ==================== THANH ĐIỀU HƯỚNG ==================== */
+        /* thanh menu */
+
+
+
+
+
 
         .top-navbar {
             padding: 14px 0;
@@ -142,7 +157,10 @@
         }
 
 
-        /* ==================== KHUNG ĐỔI MẬT KHẨU ==================== */
+        /* khung đổi mật khẩu ở đây */
+
+
+
 
         .change-password-main {
             flex: 1;
@@ -213,7 +231,12 @@
         }
 
 
-        /* ==================== CÁC Ô NHẬP ==================== */
+        /* mấy ô nhập ở đây */
+
+
+
+
+
 
         .form-label {
             margin-bottom: 7px;
@@ -286,7 +309,13 @@
         }
 
 
-        /* ==================== TRẠNG THÁI VÀ NÚT ==================== */
+        /* nút với trạng thái */
+
+
+
+
+
+
 
         .change-status {
             min-height: 22px;
@@ -335,7 +364,14 @@
         }
 
 
-        /* ==================== CHÂN TRANG ==================== */
+        /* phần chân trang */
+
+
+
+
+
+
+
 
         .footer {
             padding: 24px 0;
@@ -351,7 +387,13 @@
         }
 
 
-        /* ==================== RESPONSIVE ==================== */
+        /* co giãn theo màn hình */
+
+
+
+
+
+
 
         @media (max-width: 576px) {
 
@@ -425,7 +467,10 @@
             <section class="change-password-card">
 
 
-                <!-- ==================== TIÊU ĐỀ ==================== -->
+                <!-- tiêu đề -->
+
+
+
 
                 <div class="page-icon">
 
@@ -445,12 +490,23 @@
                 </p>
 
 
-                <!-- ==================== FORM ==================== -->
+                <!-- form ở đây -->
+
+
+
+
 
                 <form id="change-password-form">
 
 
-                    <!-- MẬT KHẨU HIỆN TẠI -->
+                    <!-- mật khẩu hiện tại -->
+
+
+
+
+
+
+
 
                     <div class="mb-3">
 
@@ -487,7 +543,10 @@
                     </div>
 
 
-                    <!-- MẬT KHẨU MỚI -->
+                    <!-- phần mật khẩu mới -->
+
+
+
 
                     <div class="mb-3">
 
@@ -529,7 +588,10 @@
                     </div>
 
 
-                    <!-- XÁC NHẬN MẬT KHẨU MỚI -->
+                    <!-- phần xác nhận mật khẩu mới -->
+
+
+
 
                     <div class="mb-2">
 
@@ -566,7 +628,11 @@
                     </div>
 
 
-                    <!-- THÔNG BÁO -->
+                    <!-- phần thông báo -->
+
+
+
+
 
                     <div
                         class="change-status"
@@ -574,7 +640,14 @@
                     </div>
 
 
-                    <!-- NÚT ĐỔI MẬT KHẨU -->
+                    <!-- nút đổi mật khẩu ở đây -->
+
+
+
+
+
+
+
 
                     <button
                         class="btn-change-password"
@@ -617,7 +690,15 @@
 <script type="module">
 
 
-        // ==================== IMPORT FIREBASE ====================
+        // lấy firebase vào ở đây
+
+
+
+
+
+
+
+
 
         import {
             auth
@@ -632,7 +713,12 @@
         } from "https://www.gstatic.com/firebasejs/12.15.0/firebase-auth.js";
 
 
-        // ==================== LẤY PHẦN TỬ HTML ====================
+        // lấy mấy ô bên html ở đây
+
+
+
+
+
 
         const changePasswordForm =
             document.getElementById(
@@ -673,7 +759,16 @@
         let currentUser = null;
 
 
-        // ==================== HIỂN THỊ THÔNG BÁO ====================
+        // phần hiện thông báo
+
+
+
+
+
+
+
+
+
 
         function showStatus(
             message,
@@ -698,7 +793,13 @@
         }
 
 
-        // ==================== KIỂM TRA MẬT KHẨU ====================
+        // check mật khẩu
+
+
+
+
+
+
 
         function validatePasswords() {
 
@@ -775,7 +876,12 @@
         }
 
 
-        // ==================== ĐỔI MẬT KHẨU ====================
+        // phần đổi mật khẩu
+
+
+
+
+
 
         changePasswordForm.addEventListener(
             "submit",
@@ -923,7 +1029,11 @@
         );
 
 
-        // ==================== HIỆN HOẶC ẨN MẬT KHẨU ====================
+        // phần ẩn hiện mật khẩu
+
+
+
+
 
         showPasswordButtons.forEach(
             function (button) {
@@ -976,7 +1086,15 @@
         );
 
 
-        // ==================== KIỂM TRA ĐĂNG NHẬP ====================
+        // coi đã đăng nhập chưa ở đây
+
+
+
+
+
+
+
+
 
         onAuthStateChanged(
             auth,

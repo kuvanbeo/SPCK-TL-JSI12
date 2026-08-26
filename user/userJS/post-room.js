@@ -1,6 +1,17 @@
-// =========================================================
+// phần 
+
+
+
+
+
+
 // ĐĂNG PHÒNG + KÉO THẢ NHIỀU ẢNH LÊN CLOUDINARY
-// =========================================================
+//  ở đây
+
+
+
+
+
 
 import { auth, db } from "../../firebase-config.js";
 import { uploadImageToCloudinary } from "../../cloudinary-upload.js";
